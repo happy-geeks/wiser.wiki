@@ -11,25 +11,23 @@ Below are the different settings of a entity-property in Wiser, these settings a
 | display_name |  | The tite of the field as shown in Wiser. So this is what the user sees. |
 | property_name |  | The name of the field as it should be stored in the database (in the wiser_item details table). If this value is empty, the display_name is used. | 
 | default_value |  | The default value of the field as filled for new items the first time they are saved (note: not upon creation of a new item!). With input type "Empty" HTML can be placed here, which should be shown in the "empty" block. |
-| language_code |  | If there are multiple languages in which a property of an entity must be stored, the language code can be entered here.  The property_name for each language is then the same, but the language_code should be filled differently for each language.
-
-This is ultimately also stored in the table wiser_itemdetail, where there is a UNIQUE INDEX on item_id, key, andlanguage_code, making this possible. |
+| language_code |  | If there are multiple languages in which a property of an entity must be stored, the language code can be entered here.  The property_name for each language is then the same, but the language_code should be filled differently for each language. This is ultimately also stored in the table wiser_itemdetail, where there is a UNIQUE INDEX on item_id, key, andlanguage_code, making this possible. |
 | ordering |  | Determines the location of this field among all others; this is the default order in which the fields are displayed. This order also determines the order of the tabs; the fields are loaded in the specified order and the first time a new 'tab_name' occurs, it is created. |
 
 ### Properties that determine how data in this field is saved
 | Column | Default value | Uitleg
 | ------- | ------- | ------- |
 | enable_aggregation | 0 | Set to 1 to ensure that the value of this field is also stored in an aggregation table. When an entity has this enabled for 1 or more fields, Wiser - when an item of this type is created or modified - automatically creates an aggregation table for that entity type, if it does not already exist. By default, this table is called `aggregate_[entity type]`. For more information, see Handling Wiser items (TODO). These aggregation tables have as purpose that information can be read fast without having to join all different separate values from the original key/value based wiser_itemdetail table. |
-| aggregate_options |  |  |
-| also_save_seo_value | 0 |  |
+| aggregate_options |  | In JSON format, this is where additional options for aggregation of this field are defined. For more information, see Handling Wiser items (TODO) |
+| also_save_seo_value | 0 | Set this value to 1 if you also need the search engine friendly variant for the value of the field in question (i.e. the lower-case value without punctuation). When this is set, an extra line is added to wiser_item detail or wiser_itemlinkdetail with the original property_name + _SEO as key. The value then contains the value you can use directly in a URL, for example. |
 
 ### Properties that determine the Lay-out
 | Column | Default value | Uitleg
 | ------- | ------- | ------- |
-| width | 0 |  |
-| height | 0 |  |
-| tab_name |  |  |
-| group_name |  |  |
+| width | 0 | The width of the field in percentage of the available window. So 100 = full width. |
+| height | 0 | De hoogte van het veld in pixels. |
+| tab_name |  | The name of the tab in which this field should be shown. Leave blank to show the field in the default "Gegevens" tab. |
+| group_name |  | This column is used for grouping fields. |
 | explanation |  | The explanation for a field, to explain to the user what they should fill there. This explanation is displayed below each field by default, if filled, but can also be displayed as a popout, which is configurable via the property 'extended_explanation'. |
 | extended_explanation | 0 |  |
 | label_style | normal |  |
