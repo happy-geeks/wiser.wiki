@@ -29,10 +29,10 @@ Below are the different settings of a entity-property in Wiser, these settings a
 | tab_name |  | The name of the tab in which this field should be shown. Leave blank to show the field in the default "Gegevens" tab. |
 | group_name |  | This column is used for grouping fields. |
 | explanation |  | The explanation for a field, to explain to the user what they should fill there. This explanation is displayed below each field by default, if filled, but can also be displayed as a popout, which is configurable via the property 'extended_explanation'. |
-| extended_explanation | 0 |  |
-| label_style | normal |  |
-| label_width |  |  |
-| css |  |  |
+| extended_explanation | 0 | Set this value to 1 when this field needs a longer explanation (generally we mean more than 1 sentence). The explanation is then no longer shown below the field, but this field will get an info-icon and if the user clicks on it, this information will be shown on the right side of the screen. |
+| label_style | normal | The way the label is displayed. Has one of these possible values: <ol><li> normal: The label is shown above the field</li><li> inline: The label is displayed to the left of the field.</li><li> float: The label is shown inside the field when it is empty and not focussed and above it when it has a value or the focus.</li></ol> |
+| label_width |  | The width of the label. Used only when `label_style` is set to `inline`. |
+| css |  | Allows you to add custom CSS to the field. |
 
 ### Functionality properties
 | Column | Default value | Uitleg
