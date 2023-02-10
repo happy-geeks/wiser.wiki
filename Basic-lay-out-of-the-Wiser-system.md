@@ -21,12 +21,12 @@ First of all it is important to know that the model of Wiser itself is variable 
 And then the basics: Wiser consists of 5 main building blocks. We call them;
 ## Entities
 Entities are the foundation of Wiser. An entity is named by the type of data it contains. So an entity called 'person' would contain data about a person. For an entity you can determine in Wiser what should happen with it once it is created, saved or deleted. For example; create a welcome e-mail once a new person is added.
-## Entity-field
-Entity-fields describe what data (values and files) an entity holds. So you could have an entity called 'person' (this would be the 'type' of the entity) which contains these properties: Name, Birthdate and Profile picture. But there is much more, the entity-field also describes _how_ this data can be managed by providing a lot of options on how an entity would look on screen when opened in Wiser. For example;
+## Entity-properties
+Entity-properties describe what data (values and files) an entity holds. So you could have an entity called 'person' (this would be the 'type' of the entity) which contains these properties: Name, Birthdate and Profile picture. But there is much more, the entity-property also describes _how_ this data can be managed by providing a lot of options on how an entity would look on screen when opened in Wiser. For example;
 - Name (full-width input field
 - Birthdate (a date-picker with this format dd-mm-YYYY)
 - Profile picture (with the option to save this profile picture in a certain CDN)
-These are just some examples, but for a full set of all options of all the entity-fields, click here.
+These are just some examples, but for a full set of all options of all the entity-properties, see this page.
 ## Items
 An item is the physical container of the data as it is saved in the database. Every item in Wiser has its own unique ID and all values, links and files connect to this ID. As the setup of Wiser is variable, we do have one big storage of all the items, but it is optional (and encouraged) to separate items of a certain type into separate tables.
 ## Links
