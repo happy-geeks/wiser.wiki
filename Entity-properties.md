@@ -1,6 +1,70 @@
-In this part we will describe all the different options of an entity-property. The entity-properties are all saved in the table '`wiser_entityproperty`'. Within the user interface of Wiser (the front-end project) Wiser extensivly depends on the commercial framework Kendo UI from Telerik. So if you want to use Wiser you should buy a licence for this UI framework or alter Wiser to work with another or your own UI framework for the differend fieldtypes. Some are easy (like input-fields) but some offer extensive capabilities like tables or data-pickers. For all information on Kendo UI see the [Kendo website](https://www.telerik.com/kendo-jquery-ui). We added custom functionality for most of the components offered in Wiser, this custom functionality is described here.
+In this part we will describe all the different options of an entity-property. The entity-properties are all saved in the table '`wiser_entityproperty`'. Within the user interface of Wiser (the front-end project) Wiser extensivly depends on the commercial framework Kendo UI from Telerik. So if you want to use Wiser you should buy a licence for this UI framework or alter Wiser to work with another or your own UI framework for the differend fieldtypes. Some fieldtypes are easy (like input-fields) but other offer extensive capabilities like tables or data-pickers. We added custom functionality for most of the on Kendo-UI based components offered in Wiser and this custom functionality is described in this article. But you can also use other (non-descibed) standard functionalit of the Kendo Components, for more information on Kendo UI see the [Kendo website](https://www.telerik.com/kendo-jquery-ui).
+
+Below are the different settings of a entity-property in Wiser, these settings all correspondent with a column in the wiser_entityproperty table of Wiser:
+
+### Basic settings
+| Column | Default value | Uitleg
+| ------- | ------- | ------- |
+| entity_name |  | The name of the entity type to which this field belongs. |
+| link_type | 0 | If this is a field belonging to a link between 2 items, you must enter the type number of that link here. Note: entity_name should then be left blank. | 
+| inputtype | input | The type of field, see the fields section for all options and explanations of each field |
+| display_name |  | The tite of the field as shown in Wiser. So this is what the user sees. |
+| property_name |  | The name of the field as it should be stored in the database (in the wiser_item details table). If this value is empty, the display_name is used. | 
+| default_value |  | The default value of the field as filled for new items the first time they are saved (note: not upon creation of a new item!). With input type "Empty" HTML can be placed here, which should be shown in the "empty" block. |
+| language_code |  | If there are multiple languages in which a property of an entity must be stored, the language code can be entered here.  The property_name for each language is then the same, but the language_code should be filled differently for each language.
+
+This is ultimately also stored in the table wiser_itemdetail, where there is a UNIQUE INDEX on item_id, key, andlanguage_code, making this possible. |
+| ordering |  | Determines the location of this field among all others; this is the default order in which the fields are displayed. This order also determines the order of the tabs; the fields are loaded in the specified order and the first time a new 'tab_name' occurs, it is created. |
+
+### Properties that determine how data in this field is saved
+| Column | Default value | Uitleg
+| ------- | ------- | ------- |
+| enable_aggregation |  |  |
+| aggregate_options |  |  |
+| also_save_seo_value |  |  |
 
 
+### Properties that determine the Lay-out
+| Column | Default value | Uitleg
+| ------- | ------- | ------- |
+| width |  |  |
+| height |  |  |
+| tab_name |  |  |
+| group_name |  |  |
+| explanation |  | The explanation for a field, to explain to the user what they should fill there. This explanation is displayed below each field by default, if filled, but can also be displayed as a popout, which is configurable via the property 'extended_explanation'. |
+| extended_explanation |  |  |
+| label_style |  |  |
+| label_width |  |  |
+| css |  |  |
 
+### Functionality properties
+| Column | Default value | Uitleg
+| ------- | ------- | ------- |
+| mandatory |  |  |
+| readonly |  |  |
+| regex_validation |  |  |
+| save_on_change |  |  |
+| access_key |  |  |
+| visible_in_overview | 0 |  |
+| overview_width | 100 |  |
+| depends_on_field |  |  |
+| depends_on_operator |  |  |
+| depends_on_value |  |  |
+| depends_on_action |  |  |
 
-
+### Advanced and/or specific properties
+| Column | Default value | Uitleg
+| ------- | ------- | ------- |
+| options |  |  |
+| data_query |  |  |
+| action_query |  |  |
+| search_query |  |  |
+| search_count_query |  |  |
+| grid_delete_query |  |  |
+| grid_insert_query |  |  |
+| grid_duplicate_query |  |  |
+| grid_update_query |  |  |
+| custom_script |  |  |
+| visibility_path_regex |  |  |
+| module_id | 0 | The ID of the module. |
+| automation |  |  |
