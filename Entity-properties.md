@@ -37,10 +37,10 @@ Below are the different settings of a entity-property in Wiser, these settings a
 ### Functionality properties
 | Column | Default value | Uitleg
 | ------- | ------- | ------- |
-| mandatory | 0 |  |
-| readonly | 0 |  |
-| regex_validation |  |  |
-| save_on_change | 0 |  |
+| mandatory | 0 | Enter 1 here if the field is required to be filled. The user will then get an error message on save if they did not fill the field. |
+| readonly | 0 | Enter 1 here if the value of the field should not be modified by the user. |
+| regex_validation |  | Here you can enter a regular expression ([see regex101](https://regex101.com/)) that should validate the entered value of the field. If the entered value does not pass this, the user gets an error message when saving. |
+| save_on_change | 0 | If set to 1, an item is saved immediately after adjusting the value of this field. |
 | access_key |  |  |
 | visible_in_overview | 0 |  |
 | overview_width | 100 |  |
