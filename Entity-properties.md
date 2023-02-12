@@ -64,9 +64,18 @@ Below are the different settings of a entity-property in Wiser, these settings a
 | automation |  |  |
 
 ### Dependency's on other fields
+| Column | Default value | Uitleg
+| ------- | ------- | ------- |
 | depends_on_field |  |  |
 | depends_on_operator |  |  |
 | depends_on_value |  |  |
 | depends_on_action |  |  |
 
 # Specific settings per field-type
+
+# Custom scripting for a field
+For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
+
+These custom scripts can be filled in the table wiser_entityproperty in the column custom_script. The script you then enter here is always placed below the default script for that type of field. In the case of fields where data is loaded asynchronously (such as grids and comboboxes), the custom script is executed only **after** that data is loaded, so you then also have access to a fully populated field.
+
+In your script, you have access to a number of standard variables. The first variable is `field`, which is the HTML element of the field in question and is available in all cases. The second variable is `kendoComponent`, this is available only for fields that use kendo. These are almost all fields except input, textbox, checkbox and radiobutton. This variable contains the instance of the corresponding Kendo component and so you can use all functions and properties of that Kendo component (which can be found in the Kendo documentation). The last variable you can use is `options`, it contains all the settings you have filled in wiser_entityproperty in the options column and any default settings for that field type.  This variable is available for all fields that use Kendo.
