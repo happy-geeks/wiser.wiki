@@ -41,7 +41,7 @@ Below are the different settings of a entity-property in Wiser, these settings a
 | readonly | 0 | Enter 1 here if the value of the field should not be modified by the user. |
 | regex_validation |  | Here you can enter a regular expression ([see regex101](https://regex101.com/)) that should validate the entered value of the field. If the entered value does not pass this, the user gets an error message when saving. |
 | save_on_change | 0 | If set to 1, an item is saved immediately after adjusting the value of this field. |
-| access_key |  |  |
+| access_key |  | The keyboard shortcut that allows the user to bring the focus to this field. |
 | visible_in_overview | 0 |  |
 | overview_width | 100 |  |
 | depends_on_field |  |  |
