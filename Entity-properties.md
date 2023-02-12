@@ -42,26 +42,28 @@ Below are the different settings of a entity-property in Wiser, these settings a
 | regex_validation |  | Here you can enter a regular expression ([see regex101](https://regex101.com/)) that should validate the entered value of the field. If the entered value does not pass this, the user gets an error message when saving. |
 | save_on_change | 0 | If set to 1, an item is saved immediately after adjusting the value of this field. |
 | access_key |  | The keyboard shortcut that allows the user to bring the focus to this field. |
-| visible_in_overview | 0 |  |
-| overview_width | 100 |  |
-| depends_on_field |  |  |
-| depends_on_operator |  |  |
-| depends_on_value |  |  |
-| depends_on_action |  |  |
+| visible_in_overview | 0 | Set this value to 1 if this field should also be included by default in summary tables of this entity. |
+| overview_width | 100 | The width (in pixels) of the column in a summary table, if this field is shown in such a grid (via visible_in_overview). |
 
 ### Advanced and/or specific properties
 | Column | Default value | Uitleg
 | ------- | ------- | ------- |
-| options |  |  |
-| data_query |  |  |
-| action_query |  |  |
+| options |  | Here a JSON object can be filled with specific settings for this field. See the Fields section for more information and examples. Note that this must be valid JSON; for example, all properties must have double quotes around the name, example: { "mode": 3 }. |
+| data_query |  | Some field types (such as a combobox and a grid) load data. This can also be data from the result of a specific SQL query. This query can be filled here. <br><br>It is recommended not to use this anymore, possibly this column will be removed in the future. The best approach is to fill the query in the table wiser_query and then enter the ID in the settings of this field. <br><br>See the explanation of the respective fields types for more information. |
+| action_query |  | This is used for field type action-button, here a query can be entered that should then be executed when that button is clicked. <br><br>It is recommended not to use this anymore, possibly this column will be removed in the future. The best approach is to fill the query in the table wiser_query and then enter the ID in the settings of this field. <br><br>See the explanation of the respective fields types for more information. |
 | search_query |  |  |
 | search_count_query |  |  |
 | grid_delete_query |  |  |
 | grid_insert_query |  |  |
 | grid_duplicate_query |  |  |
 | grid_update_query |  |  |
-| custom_script |  |  |
-| visibility_path_regex |  |  |
+| custom_script |  | Hier kan  custom JavaScript voor het veld gevuld worden. Zie het hoofdstuk Custom scripts TODO voor meer informatie. |
+| visibility_path_regex |  | A regular expression executed on the full path of the item as it appears in Wiser's tree, provided the item is opened in a hierarchical module. If the path matches the regular expression, the field is shown, otherwise it is hidden. <br><br>Used only for items opened via Wiser's tree. If an item is opened in any other way, the field will always be visible regardless of what is entered here (provided the user has the appropriate permissions to see the field). |
 | module_id | 0 | The ID of the module. |
 | automation |  |  |
+
+### Dependency's on other fields
+| depends_on_field |  |  |
+| depends_on_operator |  |  |
+| depends_on_value |  |  |
+| depends_on_action |  |  |
