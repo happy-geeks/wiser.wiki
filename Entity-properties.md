@@ -1,3 +1,4 @@
+# Basic entity properties
 In this part we will describe all the different options of an entity-property. The entity-properties are all saved in the table '`wiser_entityproperty`'. Within the user interface of Wiser (the front-end project) Wiser extensivly depends on the commercial framework Kendo UI from Telerik. So if you want to use Wiser you should buy a licence for this UI framework or alter Wiser to work with another or your own UI framework for the differend fieldtypes. Some fieldtypes are easy (like input-fields) but other offer extensive capabilities like tables or data-pickers. We added custom functionality for most of the on Kendo-UI based components offered in Wiser and this custom functionality is described in this article. But you can also use other (non-descibed) standard functionalit of the Kendo Components, for more information on Kendo UI see the [Kendo website](https://www.telerik.com/kendo-jquery-ui).
 
 Below are the different settings of a entity-property in Wiser, these settings all correspondent with a column in the wiser_entityproperty table of Wiser:
@@ -67,3 +68,5 @@ Below are the different settings of a entity-property in Wiser, these settings a
 | depends_on_operator |  |  |
 | depends_on_value |  |  |
 | depends_on_action |  |  |
+
+# Specific settings per field-type
