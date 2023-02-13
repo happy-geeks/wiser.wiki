@@ -83,10 +83,10 @@ It is possible to set this input-box to contain a url. This can be done by setti
 
 ```
 {
-	"type": "url",
-	"prefix": "http://www.yourwebsite.com/",
-	"suffix": "?openedfromwiser=1",
- 	"skipOpenUrlDialog": false
+   "type": "url",
+   "prefix": "http://www.yourwebsite.com/",
+   "suffix": "?openedfromwiser=1",
+   "skipOpenUrlDialog": false
 }
 ```
 
@@ -96,6 +96,23 @@ By default, when the user opens this URL, a question is asked whether they want 
 
 Furthermore, it is also possible to set that the corresponding item is saved as soon as the user presses enter in the this field. To do so, set the `saveOnEnter` option to `true`.
 
+## Textbox
+
+This is a standard text field that can contain multiple lines. You can specify the type of text here. If you set nothing, it will be a default text field, if you set something, [CodeMirror](https://codemirror.net/) will be used. You can set this in the property `type` and you can set one of the following options:
+
+* css
+* javascript
+* mysql
+* xml
+* html
+* json
+
+Example option field:
+```
+{
+   "type": "mysql"
+}
+```
 
 # Custom scripting for a field
 For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
