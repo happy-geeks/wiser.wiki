@@ -71,7 +71,29 @@ Below are the different settings of a entity-property in Wiser, these settings a
 | depends_on_value |  |  |
 | depends_on_action |  |  |
 
-# Specific settings per field-type
+# All field types
+There are a lot of different type of field available in Wiser, each for different purposes. Here is the list of fieldtypes and the options they all have. Some of them have even more options that are not described here because they are based on KendoUI components. See the documentation of KendoUI for all the options.
+
+## Input
+This is a default 1-line text field. 
+
+### URL option
+
+It is possible to set this input-box to contain a url. This can be done by setting the value `type` to `url` in the `options` field. An extra button will appear next to the text field which can be clicked to open the entered link. It is also possible to add a `prefix` and `suffix`. The prefix is something that is added at the front of the URL before opening and suffix is added at the back of the URL upon opening. Example:
+
+`{`<br>
+`	"type": "url"`<br>
+`	"prefix": "http://www.yourwebsite.com/"`<br>
+`	"suffix": "?openedfromwiser=1",`<br>
+` 	"skipOpenUrlDialog": false`<br>
+`}`
+
+By default, when the user opens this URL, a question is asked whether they want to open the link within Wiser (in an iframe in a Kendo Window), or in a new window (new tab in browser). This question can be disabled by setting the skipOpenUrlDialog option to true.  It is recommended to set this option to true if there are links to internal websites in the field in question, because many websites are protected against loading within an iframe from another domain.
+
+### Save on pressing Enter
+
+Furthermore, it is also possible to set that the corresponding item is saved as soon as the user presses enter in the this field. To do so, set the `saveOnEnter` option to `true`.
+
 
 # Custom scripting for a field
 For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
