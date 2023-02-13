@@ -81,14 +81,16 @@ This is a default 1-line text field.
 
 It is possible to set this input-box to contain a url. This can be done by setting the value `type` to `url` in the `options` field. An extra button will appear next to the text field which can be clicked to open the entered link. It is also possible to add a `prefix` and `suffix`. The prefix is something that is added at the front of the URL before opening and suffix is added at the back of the URL upon opening. Example:
 
-`{`<br>
-`	"type": "url"`<br>
-`	"prefix": "http://www.yourwebsite.com/"`<br>
-`	"suffix": "?openedfromwiser=1",`<br>
-` 	"skipOpenUrlDialog": false`<br>
-`}`
+```
+{
+	"type": "url",
+	"prefix": "http://www.yourwebsite.com/",
+	"suffix": "?openedfromwiser=1",
+ 	"skipOpenUrlDialog": false
+}
+```
 
-By default, when the user opens this URL, a question is asked whether they want to open the link within Wiser (in an iframe in a Kendo Window), or in a new window (new tab in browser). This question can be disabled by setting the skipOpenUrlDialog option to true.  It is recommended to set this option to true if there are links to internal websites in the field in question, because many websites are protected against loading within an iframe from another domain.
+By default, when the user opens this URL, a question is asked whether they want to open the link within Wiser (in an iframe in a Kendo Window), or in a new window (new tab in browser). This question can be disabled by setting the `skipOpenUrlDialog` option to `true`.  It is recommended to set this option to true if there are links to internal websites in the field in question, because many websites are protected against loading within an iframe from another domain.
 
 ### Save on pressing Enter
 
