@@ -114,6 +114,25 @@ Example option field:
 }
 ```
 
+## Iframe
+
+This component allows an iframe with a dynamic URL to be placed on an item. A query can be entered in the `data_query` column and a URL in the `default_value` column. The URL can then contain variables that are then replaced with the results of the query. Any column that is returned from the query can be used in it. If the query returns multiple records, only the first record is used and the rest are ignored.
+
+Note that the website you are trying to load into the iframe here must allow external loading and must also be accessible via SSL (httpS).
+
+Example query:
+```
+SELECT 123 AS test1, 'abc' AS test2
+```
+Sample URL:
+```
+https://www.yourdomain.com/test/?value={test1}&anothervalue={test2}
+```
+The final URL loaded into the Iframe is then:
+```
+https://www.yourdomain.com/test/?value=123&anothervalue=abc
+```
+
 # Custom scripting for a field
 For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
 
