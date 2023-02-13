@@ -71,7 +71,7 @@ Below are the different settings of a entity-property in Wiser, these settings a
 | depends_on_value |  |  |
 | depends_on_action |  |  |
 
-# All field types
+# Field types
 There are a lot of different type of field available in Wiser, each for different purposes. Here is the list of fieldtypes and the options they all have. Some of them have even more options that are not described here because they are based on KendoUI components. See the documentation of KendoUI for all the options.
 
 ## Input
