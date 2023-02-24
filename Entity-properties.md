@@ -133,6 +133,35 @@ The final URL loaded into the Iframe is then:
 https://www.yourdomain.com/test/?value=123&anothervalue=abc
 ```
 
+## Checkbox (or switch)
+
+This type of field involves a yes/no or on/off value. If you don't set anything, it just becomes a "normal" checkbox. 
+
+The field can also be set as a switch with an image. To set this you need to set the `mode` option to `switch` and you can add an `imageId` to load an image from the `wiser_itemfile` table, or an `imageUrl` to load an external image.
+
+Examples:
+```
+{
+	"mode": "switch",
+	"imageId": 115
+}
+```
+
+```
+{
+	"mode": "switch",
+	"imageUrl": "https://happyhorizon.com/wp-content/uploads/2021/04/EXT_Online-op-zoek-naar-je-eindgebruiker-Isabelle-van-Berlo_THUMB-415x233.png"
+}
+```
+
+Translated with www.DeepL.com/Translator (free version)
+
+## Empty (placing fixed HTML)
+
+This type of field is intended to add "empty" blocks to the screen, for example, so that blocks can be better aligned or space can be made between two fields. Useful for padding a line, for example.
+
+By setting the `default_value`, fixed HTML can be shown in the empty block. So you can also show static information in such a field. Or use custom scripting to make this information dynamic.
+
 # Custom scripting for a field
 For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
 
