@@ -156,7 +156,7 @@ Examples:
 
 ## File upload
 
-This is a component that allows adding files to the wiser_itemfile table. This is a Telerik Kendo UI component, you can view its documentation here. 
+This is a component that allows adding files to the wiser_itemfile table. This is a Telerik Kendo UI component, you can view its documentation [here](https://docs.telerik.com/kendo-ui/api/javascript/ui/upload?_ga=2.59087021.1618096245.1569232989-491386288.1525267708#configuration). 
 
 By default, users can upload multiple files. If you want them to be able to upload only 1 file (per field), set the `multiple` option to `false`.
 
