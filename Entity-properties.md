@@ -150,11 +150,50 @@ Examples:
 ```
 {
 	"mode": "switch",
-	"imageUrl": "https://happyhorizon.com/wp-content/uploads/2021/04/EXT_Online-op-zoek-naar-je-eindgebruiker-Isabelle-van-Berlo_THUMB-415x233.png"
+	"imageUrl": "https://yoururl.com/image.png"
 }
 ```
 
-Translated with www.DeepL.com/Translator (free version)
+## File upload
+
+This is a component that allows adding files to the wiser_itemfile table. This is a Telerik Kendo UI component, you can view its documentation here. 
+
+By default, users can upload multiple files. If you want them to be able to upload only 1 file (per field), set the `multiple` option to `false`.
+
+By default it is only possible to upload files, but there is also a setting to indicate that users can add a URL to a file. To use that, enter the  `"showAddFileUrlButton": true` option.
+
+Files are stored in the database by default. It is also possible to store them physically on server(s) by uploading them via FTP.  The FTP data can be set via the master data module, create a folder there and add an entry of type `ftp_configuration` in that folder for each client server. If the particular Wiser setup does not already have this type, add it to `wiser_entity `and `wiser_entityproperty`. Then for each field, where files should not be added to the database, add the option `"useFtp" : true`. You can also set a subfolder where the images should be placed, using this option: `"uploadDirectory" : "folder/subfolder"`.
+
+You can also add validation if you want users to be able to upload only files with certain extensions by setting the validation property as in the full example below:
+
+```
+{
+    "validation" : {
+        "allowedExtensions": [".jpg", ".jpeg", ".png", ".bmp", ".gif"]
+    },
+    "showAddFileUrlButton" : true,
+    "multiple" : false,
+    "useFtp" : true,
+    "uploadDirectory" : "folder/subfolder"
+}
+```
+
+**Readonly option**
+
+It is also possible with this component to retrieve files by query and display them. For example to display a list of documents linked to the opened item. To do this, fill in the property `queryId` with a query from the table `wiser_query`. If this option is used, it is no longer possible to upload files. This query should contain the same columns as in the example below:
+
+```
+SELECT 
+	id AS fileId,
+	item_id AS itemId,
+	file_name AS name,
+	title,
+	added_on,
+	IFNULL(OCTET_LENGTH(content), 0) AS size,
+	extension
+FROM `wiser_itemfile`
+WHERE item_id = {itemId}
+```
 
 ## Empty (placing fixed HTML)
 
