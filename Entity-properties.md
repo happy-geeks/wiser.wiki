@@ -165,7 +165,31 @@ Furthermore, you can also use the ID of the opened item in the query, by using t
 
 De 2e optie....
 
+### How to store the selected value
 
+For comboboxes and multiselects, you can set that the selected values should be stored as a link in the `wiser_itemlink` table instead of a value in the `wiser_item` detail table (which is default). To do this, you need the settings below, which work for all of the above options, as long as from them comes an ID that exists in the wiser_item table.
+
+| Property | Explanation |
+| ------- | ------- |
+|  |  |
+|  |  |
+
+
+**Note!** Always make sure that you define unique values for linkTypeNumber that are not already used by other fields!
+
+### Creating new items via combobox
+
+It is also possible to set up that users can create new items at a combobox field. If this is set, an extra button will be visible to the right of the combobox, which will open a screen to create a new item. After saving, the combobox will automatically refresh and the new item can be selected immediately.
+
+To set this up, the subobject newItems must be added to the options. That object will then have the following properties:
+
+| Property | Mandatory | Explanation |
+| ------- | ------- | ------- |
+| allow | no | Set this value to true to enable this functionality. Default is false. |
+| entityType | yes | The entity type for new items created via this option. If not filled, the entityType of the combo box is used, if it is filled. One of the 2 must always be filled, otherwise the button will not be visible. |
+| parentId | no | Enter here the ID of any folder/item to which the new item should be linked. Default is 0. |
+| linkTypeNumber | no | The type number of the link between the new item and parentId. Default is 1. |
+| moduleId | no | The ID of the module for which the item should be created. This is not required, but if a correct number is not filled here, the item may not be visible anywhere. For master data module items, enter 700. Default is 0. |
 
 Example:
 ```
