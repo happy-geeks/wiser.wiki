@@ -128,7 +128,8 @@ The other settings of this component depend on how the list of choices should be
 
 (**Note:** _If you expand these options, also check if you need to change anything in the import module, which also uses these settings, for importing values from ComboBoxes_).
 
-1. Getting your data from your own table; You can do this by entering your own query in the column `data_query`. The only requirement for this query is that it must contain two columns: `id` and `name`. The `id` column should contain the value to be stored in the database and the `name` should contain the value the user sees in Wiser. The id and name may contain the same value.
+### Fill from a query
+Getting your data from your own table; You can do this by entering your own query in the column `data_query`. The only requirement for this query is that it must contain two columns: `id` and `name`. The `id` column should contain the value to be stored in the database and the `name` should contain the value the user sees in Wiser. The id and name may contain the same value.
 Examples:
 ```
 SELECT id, name FROM easy_items ORDER BY name DESC;
@@ -163,7 +164,8 @@ ORDER BY i.title ASC
 ```
 Furthermore, you can also use the ID of the opened item in the query, by using the variable `{itemId}` in the query.
 
-2. The 2nd option to populate the data in the combo box is to display a list of all items of a particular entity type. You can do this by populating a JSON object in the options column with the following properties:
+### Fill with all items of a type
+The 2nd option to populate the data in the combo box is to display a list of all items of a particular entity type. You can do this by populating a JSON object in the options column with the following properties:
 
 | Property | Mandatory | Explanation |
 | ------- | ------- | ------- |
@@ -183,7 +185,8 @@ Example:
 }
 ```
 
-3. The third option is to populate the list with fixed values by overwriting the dropdown's dataSource in the options column. Example:
+### Fill with fixed values
+The third option is to populate the list with fixed values by overwriting the dropdown's dataSource in the options column. Example:
 ```
 {
     "dataSource": [
@@ -194,7 +197,8 @@ Example:
 }
 ```
 
-4. You can also show a list of all users who can log in to Wiser, for the given client. You can show all users (by leaving out or empty userTypes) or only users of one or more types (by entering an array of values in userTypes). You can also select the logged-in user automatically, by filling the property value with "{userId}".  Example:
+### Fill with users
+You can also show a list of all users who can log in to Wiser, for the given client. You can show all users (by leaving out or empty userTypes) or only users of one or more types (by entering an array of values in userTypes). You can also select the logged-in user automatically, by filling the property value with "{userId}".  Example:
 ```
 {
     "dataSource": "wiserUsers",
@@ -203,7 +207,8 @@ Example:
 }
 ```
 
-5. You can set the property "dataSelectorId". In it, you then enter an ID of a Data Selector from wiser_data_selector. That data selector is then executed and the combobox is filled with the result. With dataTextField you can set which property contains the text value to be shown in the combobox. Example:
+### Fill from dataselector
+You can set the property "dataSelectorId". In it, you then enter an ID of a Data Selector from wiser_data_selector. That data selector is then executed and the combobox is filled with the result. With dataTextField you can set which property contains the text value to be shown in the combobox. Example:
 ```
 { 
     "dataSelectorId": 7, 
