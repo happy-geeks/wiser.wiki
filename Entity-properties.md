@@ -114,6 +114,80 @@ Example option field:
 }
 ```
 
+## Combobox
+
+This is a dropdown into which the user can also type (and thus search or filter). A combobox can be set up in different ways. 
+
+There are 2 properties of the combobox that can always be set, namely:
+
+`useDropDownList`. When this property is set to `true`, a `kendoDropDownList` is used and otherwise a `kendoComboBox` is used. In the latter, a value can be entered to search the list of options **or** to enter a new value **or** to leave it empty. As a consequence, the list can only be opened by clicking the arrow. With a `kendoDropDownList`, the entire field can be clicked to open the list of choices and then a separate search field is displayed to filter within the choices. Only one can be selected from the available options.
+
+The second option that is always available is optionLabel. This allows you to replace the default placeholder with another text. For more information, see Kendo's [documentation](https://docs.telerik.com/kendo-ui/api/javascript/ui/dropdownlist/configuration/optionlabel#optionlabel).
+
+The other settings of this component depend on how the list of choices should be constructed. There are several options here (such as filling from a query or a fixed predefined list and more).
+
+(**Note:** _If you expand these options, also check if you need to change anything in the import module, which also uses these settings, for importing values from ComboBoxes_).
+
+1. Getting your data from your own table; You can do this by entering your own query in the column `data_query`. The only requirement for this query is that it must contain two columns: `id` and `name`. The `id` column should contain the value to be stored in the database and the `name` should contain the value the user sees in Wiser. The id and name may contain the same value.
+Examples:
+```
+SELECT id, name FROM easy_items ORDER BY name DESC;
+```
+You can use the ID of the opened item in this query, by using the variable `{itemId}` in the query.
+```
+SELECT id, name FROM available_colors WHERE productId={itemId};
+```
+It is possible to use additional data from this query to populate other fields of the item (on which this combo box is located) when someone selects a value in the combo box. To accomplish this, you must retrieve additional information in the query and use the property `linkedFields` in the `options`. That property should then contain an array of all fields linked in this way. The query must then contain columns with exactly the same names and the item must then, of course, also contain fields with those names.
+With the property `overwriteExistingValues` you can indicate whether the values of the query of the dropdown should be taken over even if the fields on the item are already filled. This defaults to `false`, which means that only fields with no value are automatically filled.
+
+An example query and JSON of this is then this:
+```
+SELECT 
+	i.id,
+	i.title AS name,
+	id1.`value` AS Address,
+	id2.`value` AS Zipcode,
+	'US' AS Country
+FROM wiser_item i
+LEFT JOIN wiser_itemdetail id1 ON id1.item_id = i.id AND id1.key = 'Address'
+LEFT JOIN wiser_itemdetail id2 ON id2.item_id = i.id AND id2.key = 'zipcode'
+WHERE i.entity_type = 'customer'
+AND i.removed = 0
+ORDER BY i.title ASC
+```
+```
+{
+	"linkedFields": ["Address", "Zipcode", "Country"],
+	"overwriteExistingValues": true
+}
+```
+Furthermore, you can also use the ID of the opened item in the query, by using the variable `{itemId}` in the query.
+
+De 2e optie....
+
+
+
+Example:
+```
+{ 
+	"entityType": "branche",
+	"searchEverywhere": true,
+	"newItems": {
+		"allow": true,
+		"parentId": 14,
+		"linkTypeNumber": 1,
+		"entityType": "branche",
+		"moduleId": 700
+	}
+}
+```
+
+### Add button for opening the selected item
+
+To allow users to open the selected item directly (in a new window), the `allowOpeningOfSelectedItem` option can be set to `true`. In addition, the query that retrieves the data must also contain the columns `encrypted_id` and `entity_type`.
+
+This button becomes visible only if a value is also selected in the dropdown.
+
 ## Iframe
 
 This component allows an iframe with a dynamic URL to be placed on an item. A query can be entered in the `data_query` column and a URL in the `default_value` column. The URL can then contain variables that are then replaced with the results of the query. Any column that is returned from the query can be used in it. If the query returns multiple records, only the first record is used and the rest are ignored.
