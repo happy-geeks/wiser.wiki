@@ -163,7 +163,53 @@ ORDER BY i.title ASC
 ```
 Furthermore, you can also use the ID of the opened item in the query, by using the variable `{itemId}` in the query.
 
-De 2e optie....
+2. The 2nd option to populate the data in the combo box is to display a list of all items of a particular entity type. You can do this by populating a JSON object in the options column with the following properties:
+
+| Property | Mandatory | Explanation |
+| ------- | ------- | ------- |
+| entityType | yes | The name of the entity type whose items you want to show all. |
+| searchInTitle | no | This defaults to true, set to false to indicate that item titles should not be searched when someone types a value in the dropdown. |
+| searchEverywhere | no | This defaults to false. This means that only items are shown that are linked (via `wiser_itemlink`) to the opened item. Set to true if you want to show all items of that entity type. |
+| searchFields | no | Allows you to specify an array of strings. These are the names of the fields to be searched in when someone searches the combo box. |
+| minLength | no | This is the minimum number of characters someone must enter before searching for results. By default, this is set to 0, which means that the search is done immediately without entering anything, giving the user all the options right away. If you enter a value higher than 0 here, then a search is not performed until someone enters something. So this also means that there are initially no choices in the combo box. |
+
+Example:
+```
+{
+	"entityType": "customer",
+	"searchInTitle": false,
+	"searchFields": ["firstname", "lastname"],
+	"searchEverywhere": true
+}
+```
+
+3. The third option is to populate the list with fixed values by overwriting the dropdown's dataSource in the options column. Example:
+```
+{
+    "dataSource": [
+        { "name": "Male", "id": "1" }
+        { "name": "Female", "id": "2" }
+        { "name": "X", "id": "3" }
+    ]
+}
+```
+
+4. You can also show a list of all users who can log in to Wiser, for the given client. You can show all users (by leaving out or empty userTypes) or only users of one or more types (by entering an array of values in userTypes). You can also select the logged-in user automatically, by filling the property value with "{userId}".  Example:
+```
+{
+    "dataSource": "wiserUsers",
+    "value":"{userId}"
+    "userTypes": [ "administrators"]
+}
+```
+
+5. You can set the property "dataSelectorId". In it, you then enter an ID of a Data Selector from wiser_data_selector. That data selector is then executed and the combobox is filled with the result. With dataTextField you can set which property contains the text value to be shown in the combobox. Example:
+```
+{ 
+    "dataSelectorId": 7, 
+    "dataTextField": "lastname" 
+}
+```
 
 ### How to store the selected value
 
@@ -171,9 +217,9 @@ For comboboxes and multiselects, you can set that the selected values should be 
 
 | Property | Explanation |
 | ------- | ------- |
-|  |  |
-|  |  |
-
+| saveValueAsItemLink | Set this option to true to enable this functionality. |
+| linkTypeNumber | This is the type number used in `wiser_itemlink`. |
+| currentItemIsDestinationId | By default, the opened item is linked to the value(s) chosen in the combo box. If this value is set to true, the entered values are linked to the opened item. |
 
 **Note!** Always make sure that you define unique values for linkTypeNumber that are not already used by other fields!
 
