@@ -383,6 +383,15 @@ This type of field is intended to add "empty" blocks to the screen, for example,
 
 By setting the `default_value`, fixed HTML can be shown in the empty block. So you can also show static information in such a field. Or use custom scripting to make this information dynamic.
 
+## Dataselector
+
+This type of field displays a button that opens the Wiser 'data selector module' in a popup via an iframe. If an ID of a data selector is already stored in this field, that data selector is opened and otherwise a new, empty, data selector is displayed. When saving the data selector, its ID is stored in a hidden field located above the button. When the user saves the item itself, that ID is also stored in `wiser_itemdetail`.
+
+The default text of the button is "Bewerken", but the text can be modified in this way:
+```
+{ "text": "Open data selector" }
+```
+
 # Custom scripting for a field
 For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
 
