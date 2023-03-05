@@ -114,7 +114,7 @@ Example option field:
 }
 ```
 
-## Combobox
+## Combobox (single select)
 
 This is a dropdown into which the user can also type (and thus search or filter). A combobox can be set up in different ways. 
 
@@ -262,6 +262,39 @@ Example:
 To allow users to open the selected item directly (in a new window), the `allowOpeningOfSelectedItem` option can be set to `true`. In addition, the query that retrieves the data must also contain the columns `encrypted_id` and `entity_type`.
 
 This button becomes visible only if a value is also selected in the dropdown.
+
+## Multiselect
+
+This type of field basically works exactly the same as the Combobox, with the difference that here the user can make more than 1 choice.
+
+### Checkbox group
+
+A multiselect can also be used in another form, namely as a group of checkboxes. For this, there is an option called `mode` (which you can set in the `options` column) that you can give the value `checkBoxGroup`. 
+
+<TODO: image here>
+
+The image in the top (header) bar can be set using the options `mainImageId` or `mainImageUrl`. With `mainImageId` an ID from `wiser_itemfile` can be entered and with `mainImageUrl` a fixed (external) image can be entered.
+
+The different options shown can come from different sources. This works the same as for a single-select combobox field, see that documentation of the Combobox for more information.
+
+For the multiselect there an extension, namely to indicate which image should be shown for each checkbox. This can be done in several ways:
+
+1. It may be a URL. The dataSource must then contain a property `imageUrl` containing the URL to the image. This must be a full URL.
+
+2. It may be a specific image from `wiser_itemfile`. The dataSource must then contain a property `imageId` containing the ID from `wiser_itemfile`.
+
+3. It may be an image associated with an item. The dataSource must then contain a property `id` (which was required anyway for the component) containing the ID from `wiser_item`. Then there must also exist a property `imagePropertyName` containing the value from the `property_name` column of the `wiser_itemfile` table of the desired image. This property can be set in the dataSource per item, or globally in the `options`-value of the field.
+
+Example settings:
+```
+{
+	"entityType": "paymentmethod",
+	"searchEverywhere": true,
+	"mode": "checkBoxGroup",
+	"mainImageUrl": "https://yourwebsite.com/image.png"
+	"imagePropertyName": "icon"
+}
+```
 
 ## Iframe
 
