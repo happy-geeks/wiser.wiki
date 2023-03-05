@@ -96,6 +96,22 @@ By default, when the user opens this URL, a question is asked whether they want 
 
 Furthermore, it is also possible to set that the corresponding item is saved as soon as the user presses enter in the this field. To do so, set the `saveOnEnter` option to `true`.
 
+## Secure input
+
+This type of field can be used for values that need to be stored securely. For example, you can use this for storing passwords. Here you can choose whether the value should be stored as hash or encrypted.
+
+You can set the following things in options:
+| Property | Mandatory | Default value | Explanation
+| ------- | ------- | ------- | ------- |
+type | No | text | Allows you to change the type of the HTML input element. For password fields you can enter password here, for example.
+securityMethod | No | GCL_SHA512 | Use this option to define how the value should be stored. The following options are available:
+GCL_SHA512: Store the value as a hash with salt. This then uses the StringExtensions.ToSha512ForPasswords() functionality in the GCL. This automatically adds a random salt to the same hash, eliminating the need for an extra column in the database.
+
+GCL_AES: To encrypt the value with AES. This uses the StringExtensions.EncryptWithAesWithSalt() function of the GCL. If you use this, you can also provide a passphrase / encryption key in the SecurityKey property.
+
+AES: To encrypt the value with AES. This option works much the same as GCL_AES, except that with this function the result is always the same because no random salt is used. This uses the StringExtensions.EncryptWithAes() function from the GCL.
+ | securityKey | No | This option is used only for encryption methods, not for hashes. It is empty by default. The functions "GCL_AES" and "AES" use a default key (which is configurable by application) which is used when you leave this value empty here. |
+
 ## Textbox
 
 This is a standard text field that can contain multiple lines. You can specify the type of text here. If you set nothing, it will be a default text field, if you set something, [CodeMirror](https://codemirror.net/) will be used. You can set this in the property `type` and you can set one of the following options:
