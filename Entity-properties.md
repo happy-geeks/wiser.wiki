@@ -392,6 +392,14 @@ The default text of the button is "Bewerken", but the text can be modified in th
 { "text": "Open data selector" }
 ```
 
+## QR
+This allows a QR code to be generated and displayed directly. A query must then be entered in the data_query column with the value of the QR code. This can be a URL or plain text.
+
+Furthermore, the following options are available
+| Column | Mandatory | Explanation |
+| ------- | ------- | ------- |
+| size | No | The size in pixels of the image. The image is always square, so this value is used for height and width. Default value is 250. |
+
 # Custom scripting for a field
 For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
 
