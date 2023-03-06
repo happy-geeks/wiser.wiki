@@ -104,9 +104,9 @@ You can set the following things in options:
 | Property | Mandatory | Default value | Explanation
 | ------- | ------- | ------- | ------- |
 type | No | text | Allows you to change the type of the HTML input element. For password fields you can enter password here, for example.
-securityMethod | No | GCL_SHA512 | Use this option to define how the value should be stored. The following options are available:
+securityMethod | No | GCL_SHA512 | Use this option to define how the value should be stored. The following options are available: <br><br>
 GCL_SHA512: Store the value as a hash with salt. This then uses the StringExtensions.ToSha512ForPasswords() functionality in the GCL. This automatically adds a random salt to the same hash, eliminating the need for an extra column in the database. <br><br>GCL_AES: To encrypt the value with AES. This uses the StringExtensions.EncryptWithAesWithSalt() function of the GCL. If you use this, you can also provide a passphrase / encryption key in the SecurityKey property.<br><br>AES: To encrypt the value with AES. This option works much the same as GCL_AES, except that with this function the result is always the same because no random salt is used. This uses the StringExtensions.EncryptWithAes() function from the GCL.
- | securityKey | No | This option is used only for encryption methods, not for hashes. It is empty by default. The functions "GCL_AES" and "AES" use a default key (which is configurable by application) which is used when you leave this value empty here. |
+ | securityKey | No |  | This option is used only for encryption methods, not for hashes. It is empty by default. The functions "GCL_AES" and "AES" use a default key (which is configurable by application) which is used when you leave this value empty here. |
 
 ## Textbox
 
