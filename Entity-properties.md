@@ -125,6 +125,24 @@ Example option field:
 }
 ```
 
+## Datetime picker
+
+This type of field can be used to select a date and/or time. You can set whether it should be a date + time field (this is the default), a time-only field or a date-only field.  You can do this by filling in a JSON object in the `options` with the property `type`. You can then enter `date` or `time` as the value there. 
+
+If you want to set that the default value of the field should always be the current date and/or time, you can do so by adding this to options: `"value": "NOW()"`.
+
+The date is always stored within Wiser in the format YYYY-MM-DD and the time in the format HH:MM:SS.
+
+Example settings for a date time picker:
+```
+{ "type": "date", "value": "NOW()" }
+```
+
+You can also enter a minimum date and/or time. For example for a time picker you can do this:
+```
+{ "type": "time", "min": "14:00" }
+```
+
 ## Combobox (single select)
 
 This is a dropdown into which the user can also type (and thus search or filter). A combobox can be set up in different ways. 
