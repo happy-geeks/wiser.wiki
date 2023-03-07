@@ -429,6 +429,107 @@ Furthermore, the following options are available
 | ------- | ------- | ------- |
 | size | No | The size in pixels of the image. The image is always square, so this value is used for height and width. Default value is 250. |
 
+### Chart
+
+With the 'chart' field type, it is possible within Wiser to display charts in various forms supported by the Kendo UI Charts. Complementing this, of course, is the ability to have these charts populated with data from database managed by Wiser.
+
+The most important property to be entered in the options field is queryId, which is the query from the table wiser_query used to retrieve the data.
+
+In addition, all properties from the Kendo Charts documentation can be used to display this data. 
+
+Example of a funnel representation:
+```
+{
+	"queryId": 1,
+	"title": {"text": "Leads funnel"},
+	"legend": {"visible": false},
+	"series": [{
+		"type": "funnel",
+		"labels": {
+		          "visible": true, "background": "transparent", 
+				  "template": "#= category #: #= value#"
+				  },
+		"colorField":"color",
+		"dynamicSlope": false,
+		"dynamicHeight": true,
+		"field": "numberofleads",
+		"categoryField": "fase"
+		}],
+	"dataSource": {
+		"sort": {"field": "fase","dir": "asc"}				
+	}
+}
+```
+
+Example of a pie-chart representation:
+```
+{
+	"queryId": 1,
+	"series": [{
+		      "type": "pie",
+              "field": "amount",
+              "categoryField": "name"
+              }],
+	"tooltip": {
+               "visible": true,
+               "format": "c",
+               "template": "#= category # - #= kendo.toString(value, 'n0') #"
+               },
+	"dataSource": {
+                  "sort": {"field": "name", "dir": "asc"},
+                  "schema": {
+                            "model": {
+                                     "fields": {
+                                               "name": {"type": "string"},
+                                               "amount": {"type": "number"}
+                                               }
+                                     }
+                             }
+	                }
+ }
+```
+
+Example of a bar-chart representation:
+```
+{	
+	"queryId": 79,
+	"title": {"text": "Number of leads per month"},
+	"legend": {"visible": false},
+	"seriesDefaults": {
+                       "type": "column",
+                       "labels": {"visible": false, 
+                                  "background": "transparent", 
+                                  "template": "#= dataItem.employeename #: #= value#"}
+                       },
+	"tooltip": {
+               "visible": true,
+               "template": "#= dataItem.employeename #: #= value#"
+               },
+	"series": [{
+               "field": "numberofleads",
+               "categoryField": "month",
+               "stack":"lead", 
+               "colorField":"leadscolor",
+               "name": "#= group.value #"
+                },
+                {
+               "field": "numberofprospects",
+               "categoryField": "month",
+               "stack":"prospect",
+               "colorField":"prospectscolor",
+               "name": "#= group.value #"
+                },
+                {
+               "field": "numberdealsclosed",
+               "categoryField": "month",
+               "stack":"closed",
+               "colorField":"closedcolor",
+               "name": "#= group.value #"
+               }],
+	"dataSource": {"group": {"field": "employeename"}}
+}
+```
+
 # Custom scripting for a field
 For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
 
