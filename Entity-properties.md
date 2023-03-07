@@ -365,6 +365,10 @@ Examples:
 }
 ```
 
+## Color-picker
+
+This field results in the "default" color picker from Kendo. We have not added any additional functionality to this except of course that the data is saved and loaded from the Wiser database. You can read [here](https://docs.telerik.com/kendo-ui/api/javascript/ui/colorpicker?_ga=2.100572318.1618096245.1569232989-491386288.1525267708#configuration) what you can additionally set up and [here](https://demos.telerik.com/kendo-ui/colorpicker/index) are some demos.
+
 ## File upload
 
 This is a component that allows adding files to the wiser_itemfile table. This is a Telerik Kendo UI component, you can view its documentation [here](https://docs.telerik.com/kendo-ui/api/javascript/ui/upload?_ga=2.59087021.1618096245.1569232989-491386288.1525267708#configuration). 
