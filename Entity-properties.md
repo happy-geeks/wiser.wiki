@@ -429,11 +429,11 @@ Furthermore, the following options are available
 | ------- | ------- | ------- |
 | size | No | The size in pixels of the image. The image is always square, so this value is used for height and width. Default value is 250. |
 
-### Chart
+## Chart
 
-With the 'chart' field type, it is possible within Wiser to display charts in various forms supported by the Kendo UI Charts. Complementing this, of course, is the ability to have these charts populated with data from database managed by Wiser.
+With the 'chart' field type, it is possible within Wiser to display charts in various forms supported by the [Kendo UI Charts functionality](https://demos.telerik.com/kendo-ui/bar-charts/index). Complementing this, of course, is the ability to have these charts populated with data from database managed by Wiser.
 
-The most important property to be entered in the options field is queryId, which is the query from the table wiser_query used to retrieve the data.
+The most important property to be entered in the options field is queryId, which is the query from the table `wiser_query` used to retrieve the data.
 
 In addition, all properties from the Kendo Charts documentation can be used to display this data. 
 
