@@ -1,0 +1,1 @@
+Here comes information about the actions that can be setup in an action-button.
