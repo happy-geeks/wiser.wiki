@@ -7,3 +7,6 @@ There is a table easy_objects which can contain specific settings which work for
 | W2FilesRootId | The ID of the item in wiser_item of type 'filedirectory' to which files are connected which can be managed in the file manager module |
 | W2ImagesRootId | The ID of the item in wiser_item of type 'filedirectory' to which images are connected which can be managed in the file manager module |
 | W2TemplatesRootId| The ID of the item in wiser_item of type 'filedirectory' to which templates are connected which can be managed in the file manager module |
+| CLOUDFLARE_AuthorizationEmail | It is possible to upload images to CloudFlare beyond storage in the database and upload to FTP, therefore setup these 3 values in easy_objects with the correct information |
+| CLOUDFLARE_AuthorizationKey| It is possible to upload images to CloudFlare beyond storage in the database and upload to FTP, therefore setup these 3 values in easy_objects with the correct information |
+| CLOUDFLARE_AccountId| It is possible to upload images to CloudFlare beyond storage in the database and upload to FTP, therefore setup these 3 values in easy_objects with the correct information |
