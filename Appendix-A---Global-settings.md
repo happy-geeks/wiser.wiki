@@ -10,3 +10,4 @@ There is a table easy_objects which can contain specific settings which work for
 | CLOUDFLARE_AuthorizationEmail | It is possible to upload images to CloudFlare beyond storage in the database and upload to FTP, therefore setup these 3 values in easy_objects with the correct information |
 | CLOUDFLARE_AuthorizationKey| It is possible to upload images to CloudFlare beyond storage in the database and upload to FTP, therefore setup these 3 values in easy_objects with the correct information |
 | CLOUDFLARE_AccountId| It is possible to upload images to CloudFlare beyond storage in the database and upload to FTP, therefore setup these 3 values in easy_objects with the correct information |
+| wiser_save_images_relative | true/false to replace the 'maindomain' in Image urls, to make sure all paths are saved relative |
