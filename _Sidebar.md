@@ -1,6 +1,6 @@
 # Basic information
-* [Home](./Home)
-* [Readme](README.md)
+* [Home](./)
+* [Readme](./README.md)
 * [What is Wiser?](Basic---What-is-Wiser.md)
 * [Appendix A - Global settings](Appendix-A---Global-settings.md)
 * [Appendix B - Shortcuts](Appendix-B---Shortcuts.md)
