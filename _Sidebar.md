@@ -1,7 +1,7 @@
 # Basic information
 * [Home](./)
 * [Readme](/happy-geeks/wiser/blob/main/README.md)
-* [What is Wiser?](./Basic---What-is-Wiser.md)
+* [What is Wiser?](./Basic---What-is-Wiser)
 * [Appendix A - Global settings](Appendix-A---Global-settings.md)
 * [Appendix B - Shortcuts](Appendix-B---Shortcuts.md)
 * [Appendix C - Icons](Appendix-C---Icons.md)
