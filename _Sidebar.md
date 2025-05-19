@@ -19,6 +19,6 @@
 
 # Developing / contributing
 * [Developing Wiser](./Developing)
-* [Contributing to Wiser](./Contributing)
+* [Contributing to Wiser](/happy-geeks/wiser/blob/main/README.md)
 * [Creating and deploying a new version](./Developing---Creating-and-deploying-a-new-version)
 * [Creating a new module](./Developing---Creating-a-new-module)
