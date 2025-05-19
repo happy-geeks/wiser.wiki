@@ -1,9 +1,7 @@
-**In this document some smaller modules are described.**
-
-# Filemanager
+# File manager
 This module allows files to be managed in Wiser. This module consists of 3 parts: Images, Templates and Files. 
 
-Through 'Images', global images can be managed which can then be used in an application built with Wiser. This is intended for generic images such as logos etc. Things like images of products or other content are best added to the a specific item (such as a product entity) itself, not through this module.
+Through 'Images', global images can be managed which can then be used in an application built with Wiser. This is intended for generic images such as logos etc. Things like images of products or other content are best added to a specific item (such as a product entity) itself, not through this module.
 
 'Templates' are HTML snippets that can be inserted on a linked's page via HTML editors in Wiser. These can be uploaded into this module as HTML files.
 

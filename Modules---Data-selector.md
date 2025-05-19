@@ -15,7 +15,7 @@ Scopes are similar to the `WHERE` statement of an SQL query. The properties that
 The condition of a scope determines how the entered value must satisfy the value of the property. There are several conditions, and the names will speak for themselves. There are a few notes, however:
 
 * The "is empty" and "is not empty" options also treat `NULL` values as empty.
-* It is possible to place request variables by the values, for example `{articleId}`. This is desirable if the created data selector is used in combination with the DataselectorParser component in the GCL. Thus, dynamic values can be retrieved based on a request paramater (as in `/getArticle/?articleId=1`).
+* It is possible to place request variables by the values, for example `{articleId}`. This is desirable if the created data selector is used in combination with the DataselectorParser component in the GCL. Thus, dynamic values can be retrieved based on a request parameter (as in `/getArticle/?articleId=1`).
 * There are a number of fixed substitutions that can be used:<br>`{NowYear}` - Current year.<br>`{NowMonth}` - Current month (1 through 12).<br>`{NowDay}` - Current day (1 to 31).<br>`{NowHour}` - Current hour (0 to 23).<br>`{NowMinute}` - Current minute (0 to 59).<br>`{NowSecond}` - Current second (0 to 59).<br>`{NowMysqlDate}` - Current date, in the format YYYY-MM-DD.<br>`{NowMysqlTime}` - Current date and time, in the format YYYY-MM-DD UU:MM:SS.<br>Note that "current" means the time at the time of execution, not the time when the data selector is set. For "is equal to" and "is unequal to", the special values "Current date" and "Current date and time" are equal to `{NowMysqlDate}` and `{NowMysqlTime}`.<br>For an explanation of the key button, see the "[Field editor](#field-editor)" section later in this wiki.
 
 ## Data selection
@@ -66,7 +66,7 @@ This check mark ensures that this data selector (if saved) is also available as 
 
 ### Show on dashboard
 
-This checkbox ensures that the result of this data selector (provided it is saved) is also shown in the Wiser dasboard. This requires that this data selector returns only 1 value, for example the number of new customers last week.
+This checkbox ensures that the result of this data selector (provided it is saved) is also shown in the Wiser dasboard. This requires that this data selector returns only 1 value, for example the number of new customers of the past week.
 
 ### Make available during branch creation
 

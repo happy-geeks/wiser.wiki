@@ -6,14 +6,14 @@ The version control module has the following tabs:
 ## Uncommitted changes
 The first tab in this module contains all uncommitted changes from the template module. You see two lists here; one for templates and one for components. You can select multiple items in each list by holding CTRL or SHIFT while clicking on rows in the lists. Above those lists you can select the environment you want to publish your commit too. The commit will be committed to the selected environment and all environments below that. So if you, for example, select acceptance, then the commit will be pushed to dev, test and acceptance, but not live. Then you can also enter a description for your commit, to describe your changes. 
 
-When making a commit, you can select any number of templates and/or components that haven't been committed yet. We recommend making small commits of only one change per commit. One change could contain multiple templates and components, but should only affect one functionality. For example, if you add something to a product detail page, you might have to change an HTML template, an CSS template and one or more components, but that's all part of the same change. But if you also need to change something on the news page, that would be a different change and therefor a different commit. This makes is easier to deploy specific changes to production later, or to undo changes that have been made.
+When making a commit, you can select any number of templates and/or components that haven't been committed yet. We recommend making small commits of only one change per commit. One change could contain multiple templates and components, but should only affect one functionality. For example, if you add something to a product detail page, you might have to change an HTML template, an CSS template and one or more components, but that's all part of the same change. But if you also need to change something on the news page, that would be a different change and therefor a different commit. This makes it easier to deploy specific changes to production later, or to undo changes that have been made.
 
 When committing, you can also select one or more users to request a code review. More about this functionality later.
 
 ## Deploy
-The deploy tab contains a list of all commits that haven't been fully deployed yet. We consider something fully deployed if it has been deployed to live/production (and therefor also all earlier environments). Via here, you can deploy commits to any environment that is hasn't been deployed to yet. For example it can happen that a change first only gets deployed to test, then after testing it gets deployed to acceptance. Once it has been approved on acceptance, it can then be deployed to production. This can all be done through the Deploy tab.
+The `deploy` tab contains a list of all commits that haven't been fully deployed yet. We consider something fully deployed if it has been deployed to live/production (and therefor also all earlier environments). Via here, you can deploy commits to any environment that is hasn't been deployed to yet. For example, it can happen that a change first only gets deployed to test, then after testing it gets deployed to acceptance. Once it has been approved on acceptance, it can then be deployed to production. This can all be done through the Deploy tab.
 
-To deploy one or more commits, you have to first select them in the grid. You can select multiple by holding CTRL or SHIFT while selecting rows. Once you have one or more rows selected, you'll see extra options in the footer of the grid. With these options you can deploy the selected commits to the branch (information about branches will be added to the wiki later) or environments you want.
+To deploy one or more commits, you have to first select them in the grid. You can select multiple rows by holding CTRL or SHIFT while selecting rows. Once you have one or more rows selected, you'll see extra options in the footer of the grid. With these options you can deploy the selected commits to the branch (information about branches will be added to the wiki later) or environments you want.
 
 ## History
 This tab contains an overview of all commits that have made in the past. At each commit it will show which templates and/or components were part of that commit and when and by whom the commit has been deployed to each environment.
@@ -29,8 +29,8 @@ Requesting a review can be done via de first tab of the version control module. 
 ![image](https://github.com/happy-geeks/wiser/assets/35449373/b30680c2-beea-419f-b891-bb39e1825e0d)
 
 This list is divided into two categories:
-1. Admin: These are the admin users for Wiser. These are the users that can login to any tenant without needing a personal account in each tenant.
-1. Klant (customer): These are the local users of the tenant you are currently working in.
+1. Admin: These are the admin users for Wiser. These are the users that can log in to any tenant without needing a personal account in each tenant.
+2. Klant (customer): These are the local users of the tenant you are currently working in.
 
 You can select multiple of these users in any combination. Once you make your commit, your commit will be added to the reviews tab. The selected users will not receive an e-mail or any other kind of notification (this functionality will be added in the future), you have to manually ask them to review your changes.
 

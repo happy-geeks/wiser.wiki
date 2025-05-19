@@ -16,7 +16,7 @@ If you are sure that you can't use the `DynamicItems` module (or another built-i
 At the moment, Wiser still uses a mix of jQuery and Vue. The main UI of Wiser and some of the more recent modules use the Vue framework. Most modules still use the jQuery framework. Wiser 2 was made with jQuery and these modules that still use jQuery come from Wiser 2. We use the Kendo UI library for most of the UI components in Wiser. Kendo UI does have a Vue version, but when we started working on Wiser 3, they did not have all components available for Vue yet. By now they probably do, so new modules can be made with Vue instead of jQuery.
 
 # Creating a generic module
-Generic modules that are useful for multiple projects should be added to this Wiser repository. In the project `FrontEnd`, you'll find a directory called `Modules`. Add a sub directory there with the name of your module. In this new directory, add more sub directories for separating the files of the module. These will be directories for controllers, views etc. Most modules will need at least the directories `Controllers`, `Scripts`, `Scss` and `Views`, but more can be added when needed, such as `Services`, `Interfaces` etc. 
+Generic modules that are useful for multiple projects should be added to this Wiser repository. In the project `FrontEnd`, you'll find a directory called `Modules`. Add a subdirectory there with the name of your module. In this new directory, add more subdirectories for separating the files of the module. These will be directories for controllers, views etc. Most modules will need at least the directories `Controllers`, `Scripts`, `Scss` and `Views`, but more can be added when needed, such as `Services`, `Interfaces` etc. 
 
 Below are templates/examples for the minimum files that your module will need to work in Wiser. You can then extend that to add the functionality you need:
 
@@ -103,7 +103,7 @@ If you make a module with jQuery, add this below the previous line:
 Below that, you can add any custom (s)css for your module.
 
 ## Javascript
-Now it's time to setup the javascript for your module. Add a `main.js` file in the `Scripts` subdirectory. At the top of this script, add imports for trackjs, Utils.js, any Kendo scripts you need if you use Kendo UI components, and the SCSS file you just made. Then create a class with the name of your module and a constructor and some other functions to load the Wiser settings, setup authentication etc. The `main.js` file is the starting point of your module. You can of course make multiple javascript files if you want to split up your code. You can copy one of the following templates to your module and use that as a starting point (don't forget to replace `MyModule` with the actual name of your module).
+Now it's time to set up the javascript for your module. Add a `main.js` file in the `Scripts` subdirectory. At the top of this script, add imports for Utils.js, any Kendo scripts you need if you use Kendo UI components, and the SCSS file you just made. Then create a class with the name of your module and a constructor and some other functions to load the Wiser settings, setup authentication etc. The `main.js` file is the starting point of your module. You can of course make multiple javascript files if you want to split up your code. You can copy one of the following templates to your module and use that as a starting point (don't forget to replace `MyModule` with the actual name of your module).
 
 To use Vue in your module (which is preferred), use the following template:
 ```javascript

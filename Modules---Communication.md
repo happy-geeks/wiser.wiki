@@ -3,7 +3,7 @@ This module can be used to send communications to customers or employees, for ex
 
 With this module, one-time and periodic messages can be sent with dynamic data and/or recipients. For example, a one-time report of certain dates, or automatic congratulations to people on their birthday.
 
-This module works in conjunction with the WiserTaskSchedulere (WTS). If no WTS is running, then nothing will be sent, no matter what you set in Wiser.
+This module works in conjunction with the WiserTaskScheduler (WTS). If no WTS is running, then nothing will be sent, no matter what you set in Wiser.
 
 # User's Manual
 ## General
@@ -86,7 +86,7 @@ Here is a complete example of HTML for an email that uses all of the above:
 ```
 
 ### Further options
-At email there are a number of additional options. With template you can choose a mail template (from the module master data) which should serve as a basis for the content of the mail. At language the language of the mail template can be selected (if there are multiple languages at the customer). After choosing a mail template and a language, the subject and content will automatically be filled with the settings of that mail template. After this the subject and content can still be changed, if desired. This adjustment has no effect on the chosen mail template, those adjustments are only for this specific communication. Vice versa the same applies, adjustments in the mail template are not automatically transferred to already existing communications.
+For sending emails, there are a number of additional options; With template you can choose a mail template (from the module master data) which should serve as a basis for the content of the mail. At language the language of the mail template can be selected (if there are multiple languages at the customer). After choosing a mail template and a language, the subject and content will automatically be filled with the settings of that mail template. After this the subject and content can still be changed, if desired. This adjustment has no effect on the chosen mail template, those adjustments are only for this specific communication. Vice versa the same applies, adjustments in the mail template are not automatically transferred to already existing communications.
 
 ## Tab 'Send pattern' ('Verzendpatroon')
 In this tab you can determine **when** the communication should be sent. Here, you can choose to send the e-mail immediately (this does depend on the settings in the WTS, see the chapter on the WTS for more information), or at a fixed time (then the communication is sent once at the entered date and time) and periodically - again; provided the WTS is set correctly.
@@ -95,9 +95,9 @@ With periodic, you can choose when and how often the communication should be sen
 
 A start and end date can be entered, the communication is then sent only between those 2 dates. Below that a time can be entered, this is the time of the day on which the message should be sent. For example, if it is set to be sent every Monday, then it will be sent every Monday at the chosen time.
 
-You can also set how often it should be sent, for example every 2 weeks on Monday. Here you only have the choice of weekly or monthly. With weekly you can choose on which day(s) and with monthly on which day of the month. If you want to send a communication daily, you can do so by entering "every 1 week" with all days checked. For monthly, it also looks at what the last day of the month is, you can enter 31, for example, to send something every last day of the month. The WTS knows that not all months have 31 days and then sends it on the last day of the month, whether that is 28, 30 or 31.
+You can also set how often it should be sent, for example every 2 weeks on Monday. Here you only have the choice of weekly or monthly. With weekly, you can choose on which day(s) and with monthly on which day of the month. If you want to send a communication daily, you can do so by entering "every 1 week" with all days checked. For monthly, it also looks at what the last day of the month is, you can enter 31, for example, to send something every last day of the month. The WTS knows that not all months have 31 days and then sends it on the last day of the month, whether that is 28, 30 or 31.
 
 # WiserTaskScheduler
-See the documentation of the WiserTaskScheduler to setup the actual sending of the communication
+See the documentation of the WiserTaskScheduler to set up the actual sending of the communication
 
-Here it is important to note that sending depends on how often the WTS is set to run processing. So if the WTS handles messages every 5 seconds, then a communication set to send immediately will take max 5 seconds to send (or maybe a little longer if a slow query/datselector is set). If the WTS is set to only process communications from the `wiser_communication_generated` table once a day at 02:00, then a communication that is set to be sent immediately will not be sent until the next night at 02:00 and thus will not be sent immediately.
+Here it is important to note that sending depends on how often the WTS is set to run processing. So if the WTS handles messages every 5 seconds, then a communication set to send immediately will take max 5 seconds to send (or maybe a little longer if a slow query/data selector is set). If the WTS is set to only process communications from the `wiser_communication_generated` table once a day at 02:00, then a communication that is set to be sent immediately will not be sent until the next night at 02:00 and thus will not be sent immediately.

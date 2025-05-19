@@ -1,6 +1,6 @@
 **Welcome to the Wiser wiki!**
 
-In this wiki you'll find documentation on how the different parts of Wiser fit together, how various modules within Wiser 3 work and how to setup everything within the system.
+In this wiki you'll find documentation on how the different parts of Wiser fit together, how various modules within Wiser 3 work and how to set up everything within the system.
 
 Wiser is an ongoing development project and therefore not everything is dummy-proof, so as a developer please check this Wiki regularly so you get to use the full potential of Wiser.
 
