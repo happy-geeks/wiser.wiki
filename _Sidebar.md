@@ -1,5 +1,5 @@
 # Basic information
-* [Home](Home.md)
+* [Home](./Home)
 * [Readme](README.md)
 * [What is Wiser?](Basic---What-is-Wiser.md)
 * [Appendix A - Global settings](Appendix-A---Global-settings.md)
