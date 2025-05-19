@@ -3,7 +3,10 @@ In this part we will describe all the different options of an entity-property. T
 
 Below are the different settings of an entity-property in Wiser, these settings all correspondent with a column in the wiser_entityproperty table of Wiser:
 
-### Basic settings
+<details>
+
+<summary>Basic settings</summary>
+
 | Column          | Default value | Explanation                                                                                                                                                                                                                                                                                                                                                                                                |
 |-----------------|---------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `entity_name`   |               | The name of the entity type to which this field belongs.                                                                                                                                                                                                                                                                                                                                                   |
@@ -15,14 +18,24 @@ Below are the different settings of an entity-property in Wiser, these settings 
 | `language_code` |               | If there are multiple languages in which a property of an entity must be stored, the language code can be entered here.  The property_name for each language is then the same, but the language_code should be filled differently for each language. This is ultimately also stored in the table wiser_itemdetail, where there is a UNIQUE INDEX on item_id, key, and language_code, making this possible. |
 | `ordering`      |               | Determines the location of this field among all others; this is the default order in which the fields are displayed. This order also determines the order of the tabs; the fields are loaded in the specified order and the first time a new 'tab_name' occurs, it is created.                                                                                                                             |
 
-### Properties that determine how data in this field is saved
+</details>
+
+<details>
+
+<summary>Properties that determine how data in this field is saved</summary>
+
 | Column                | Default value | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                          |
 |-----------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `enable_aggregation`  | 0             | Set to 1 to ensure that the value of this field is also stored in an aggregation table. When an entity has this enabled for 1 or more fields, Wiser - when an item of this type is created or modified - automatically creates an aggregation table for that entity type, if it does not already exist. By default, this table is called `aggregate_[entity type]`. For more information, see Handling Wiser items (TODO). These aggregation tables have as purpose that information can be read fast without having to join all different separate values from the original key/value based wiser_itemdetail table. |
 | `aggregate_options`   |               | In JSON format, this is where additional options for aggregation of this field are defined. For more information, see Handling Wiser items (TODO)                                                                                                                                                                                                                                                                                                                                                                                                                                                                    |
 | `also_save_seo_value` | 0             | Set this value to 1 if you also need the search engine friendly variant for the value of the field in question (i.e. the lower-case value without punctuation). When this is set, an extra line is added to wiser_item detail or wiser_itemlinkdetail with the original property_name + _SEO as key. The value then contains the value you can use directly in a URL, for example.                                                                                                                                                                                                                                   |
 
-### Properties that determine the Lay-out
+</details>
+
+<details>
+
+<summary>Properties that determine the Lay-out</summary>
+
 | Column                 | Default value | Explanation                                                                                                                                                                                                                                                                                                                            |
 |------------------------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `width`                | 0             | The width of the field in percentage of the available window. So 100 = full width.                                                                                                                                                                                                                                                     |
@@ -35,7 +48,12 @@ Below are the different settings of an entity-property in Wiser, these settings 
 | `label_width`          |               | The width of the label. Used only when `label_style` is set to `inline`.                                                                                                                                                                                                                                                               |
 | `css`                  |               | Allows you to add custom CSS to the field.                                                                                                                                                                                                                                                                                             |
 
-### Functionality properties
+</details>
+
+<details>
+
+<summary>Functionality properties</summary>
+
 | Column                | Default value | Explanation                                                                                                                                                                                                               |
 |-----------------------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `mandatory`           | 0             | Enter 1 here if the field is required to be filled. The user will then get an error message on save if they did not fill the field.                                                                                       |
@@ -46,7 +64,12 @@ Below are the different settings of an entity-property in Wiser, these settings 
 | `visible_in_overview` | 0             | Set this value to 1 if this field should also be included by default in summary tables of this entity.                                                                                                                    |
 | `overview_width`      | 100           | The width (in pixels) of the column in a summary table, if this field is shown in such a grid (via visible_in_overview).                                                                                                  |
 
-### Advanced and/or specific properties
+</details>
+
+<details>
+
+<summary>Advanced and/or specific properties</summary>
+
 | Column                  | Default value | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                   |
 |-------------------------|---------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `options`               |               | Here a JSON object can be filled with specific settings for this field. See the Fields section for more information and examples. Note that this must be valid JSON; for example, all properties must have double quotes around the name, example: { "mode": 3 }.                                                                                                                                                                                                             |
@@ -62,8 +85,11 @@ Below are the different settings of an entity-property in Wiser, these settings 
 | `module_id`             | 0             | The ID of the module.                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 | `automation`            |               |                                                                                                                                                                                                                                                                                                                                                                                                                                                                               |
 
-### Dependencies on other fields
-See the chapter for the extended explanation, but the following columns in `wiser_entityproperty` determine how fields are dependent on each other.
+</details>
+
+<details>
+
+<summary>Dependencies</summary>
 
 | Column                | Default value | Description                                                                                           |
 |-----------------------|---------------|-------------------------------------------------------------------------------------------------------|
@@ -72,332 +98,16 @@ See the chapter for the extended explanation, but the following columns in `wise
 | `depends_on_value`    |               | Determine which value must be present, or not present                                                 |
 | `depends_on_action`   |               | Here you can determine what to do with the field. By default, the action `toggle-visibility` is used. |
 
+</details>
+
 # Field types
 There are a lot of different type of field available in Wiser, each for different purposes. Here is the list of field types and the options they all have. Some of them have even more options that are not described here because they are based on KendoUI components. See the documentation of KendoUI for all the options.
-
-## Input
-This is a default 1-line text field. 
-
-### URL option
-
-It is possible to set this input-box to contain a url. This can be done by setting the value `type` to `url` in the `options` field. An extra button will appear next to the text field which can be clicked to open the entered link. It is also possible to add a `prefix` and `suffix`. The prefix is something that is added at the front of the URL before opening and suffix is added at the back of the URL upon opening. Example:
-
-```json
-{
-   "type": "url",
-   "prefix": "https://www.yourwebsite.com/",
-   "suffix": "?opened-from-wiser=1",
-   "skipOpenUrlDialog": false
-}
-```
-
-By default, when the user opens this URL, a question is asked whether they want to open the link within Wiser (in an iframe in a Kendo Window), or in a new window (new tab in browser). This question can be disabled by setting the `skipOpenUrlDialog` option to `true`.  It is recommended to set this option to true if there are links to internal websites in the field in question, because many websites are protected against loading within an iframe from another domain.
-
-### Save on pressing Enter
-Furthermore, it is also possible to set that the corresponding item is saved as soon as the user presses `enter` in the field. To do so, set the `saveOnEnter` option to `true`.
-
-## Numeric input
-
-This is a field where you can enter a number/number. This can also be used for prices, percentages or other numeric formats. Examples can be found in the [Kendo documentation](https://demos.telerik.com/kendo-ui/numerictextbox/index).
-
-| Property      | Mandatory | Default value | Explanation                                                                                                                                                                                                                                                                                         |
-|---------------|-----------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `culture`     | no        | nl-NL         | This allows you to specify which country the format should be set for. This causes you to see for example a comma for decimals, or a period, depending on the country set. Currently you can only use en-US and nl-NL. For other countries, additional javascript needs to be loaded into Wiser.    |
-| `decimals`    | no        |               | Specify how many decimal places the entered value may contain.                                                                                                                                                                                                                                      |
-| `round`       | no        | true          | Specify whether entered values should be rounded (true) or truncated (false) when a limit of number of decimal places is set.                                                                                                                                                                       |
-| `factor`      | no        | 1             | The factor by which the entered value should be multiplied. This can be useful if you want to store a different value in the database than the one shown to the user.<br><br>For example, if the database stores 15 and the value of factor is set to 100 then the user will see 1500 in the field. |
-| `format`      | no        | n             | The format to use to display the value to the user. You can find more information about it here: [Number Formatting                                                                                                                                                                                 | Kendo UI](https://docs.telerik.com/kendo-ui/framework/globalization/numberformatting). Use format "#" to display a whole number! |
-| `max`         | no        |               | The highest value the user is allowed to enter.                                                                                                                                                                                                                                                     |
-| `min`         | no        |               | The lowest value the user is allowed to enter.                                                                                                                                                                                                                                                      |
-| `step`        | no        | 1             | How much to add or subtract to the current value when the user uses the arrows to increase or decrease the value.                                                                                                                                                                                   |
-| `saveOnEnter` | no        | false         | It is also possible to set that the opened item is saved as soon as the user presses enter in the this field. To do so, set the saveOnEnter option to true                                                                                                                                          |
-
-Some examples:<br>
-Price/Currency: `{ "decimals": 2, "format": "c" }` shows _€ 12,50_<br>
-Percentage: `{ "decimals": 0, "format": "# \\%" }` shows _10%_<br>
-Weight in kg: `{ "decimals": 2, "format": "#.00 kg" }` shows _50,12 kg_<br>
-
-## Secure input
-
-This type of field can be used for values that need to be stored securely. For example, you can use this for storing passwords. Here you can choose whether the value should be stored as hash or encrypted.
-
-You can set the following things in options:
-
-| Property         | Mandatory | Default value | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
-|------------------|-----------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `type`           | No        | text          | Allows you to change the type of the HTML input element. For password fields you can enter password here, for example.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
-| `securityMethod` | No        | GCL_SHA512    | Use this option to define how the value should be stored. The following options are available: <br><br>GCL_SHA512: Store the value as a hash with salt. This then uses the StringExtensions.ToSha512ForPasswords() functionality in the GCL. This automatically adds a random salt to the same hash, eliminating the need for an extra column in the database. <br><br>GCL_AES: To encrypt the value with AES. This uses the StringExtensions.EncryptWithAesWithSalt() function of the GCL. If you use this, you can also provide a passphrase / encryption key in the SecurityKey property.<br><br>AES: To encrypt the value with AES. This option works much the same as GCL_AES, except that with this function the result is always the same because no random salt is used. This uses the StringExtensions.EncryptWithAes() function from the GCL. |
-| `securityKey`    | No        |               | This option is used only for encryption methods, not for hashes. It is empty by default. The functions "GCL_AES" and "AES" use a default key (which is configurable by application) which is used when you leave this value empty here.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
-
-## Textbox
-
-This is a standard text field that can contain multiple lines. You can specify the type of text here. If you set nothing, it will be a default text field, if you set something, [CodeMirror](https://codemirror.net/) will be used. You can set this in the property `type` and you can set one of the following options:
-
-* css
-* javascript
-* mysql
-* xml
-* html
-* json
-
-Example option field:
-```json
-{
-   "type": "mysql"
-}
-```
-
-## HTMLEditor
-
-This is a field that allows rich content to be managed through a WYSIWYG editor. HTML can also be worked with via the source tab. Like all other fields, you can use all [options that Kendo offers by default](https://docs.telerik.com/kendo-ui/api/javascript/ui/editor). As well as the [various tools](https://demos.telerik.com/kendo-ui/editor/all-tools) you want to make available in the editor. All of Kendo's standard tools are available here, along with some additional tools offered by Wiser. The tools from Kendo can be entered as a string (with quotes), but the additional (Wiser) tools cannot. So for example, for a standard tool you add this to the array: `"bold"`, but for a Wiser tool you enter that without quotes: `imageTool`. Here is a list of our own created tools:
-
-| Name                  | Explanation                                                                                                                                                                                                                     |
-|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `imageTool`           | This tool opens Wiser's default screen that allows you to add images.                                                                                                                                                           |
-| `templateTool`        | This tool opens the standard Wiser screen that allows you to add HTML templates. This is not the "templates module," but it allows you to add individual HTML templates, which the client can then use to create their content. |
-| `dynamicContentTool`  | This tool opens Wiser's default screen that allows you to add dynamic content.                                                                                                                                                  |
-| `htmlSourceTool`      | This tool opens a new window containing the HTML code of the field. This is loaded into Codemirror, making it finer to work with.                                                                                               |
-| `wiserMaximizeEditor` | This tool makes the HTML editor fullscreen.                                                                                                                                                                                     |
-| `contentBuilderTool`  | This tool allows you to open the HTML in a content builder window. This is a different kind of editor that gives you other options and is even more user-friendly for formatting entire pages (via WYSIWYG).                    |
-| `entityBlockTool`     | This tool can be used to add an entity block to the HTML.                                                                                                                                                                       |
-
-There is also the option mode that allows you to determine default sets of tools. These are the possible options:
-
-| Value | Included tools                                                                                                                                                                                                  |
-|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| 1     | bold<br>italic<br>underline<br>strikethrough<br>maximizeTool                                                                                                                                                    |
-| 2     | As value 1, supplemented by:<br>justifyLeft<br><br>justifyCenter<br>justifyRight<br>justifyFull<br>insertUnorderedList<br>insertOrderedList<br>indent<br>outdent<br>createLink<br>unlink<br>youTubeTool         |
-| 3     | As value 2, supplemented by:<br>tableWizard<br>createTable<br>addRowAbove<br>addRowBelow<br>addColumnLeft<br>addColumnRight<br>deleteRow<br>deleteColumn<br>contentBuilderTool (basic)                          |
-| 4     | As value 1, supplemented by:<br>contentBuilderTool (notable)<br>htmlSourceTool<br>contentBuilderTool (basic)                                                                                                    |
-| 99    | As value 3, supplemented by:<br>imageTool<br>templateTool<br>dynamicContentTool<br>subscript<br>superscript<br>htmlSourceTool<br>formatting<br>cleanFormatting<br>fontName<br>fontSiz<br>foreColor<br>backColor |
-
-By default, an HTML editor is simply displayed inline. It is possible to set it to show only a button. This button then opens a new window in which the html-editor is displayed. To activate this operation, you can set the property buttonMode to `true`.
-
-With mode 99 by default there is a small button in the editor for a content builder. By default, this button doesn't really stand out. If you want it to stand out more, you can set the `contentBuilderMode` option to `notable`, then it will appear at the front of the toolbar with text attached.
-
-Example `options`:
-```json
-{ 
-    "mode": 2, 
-    "buttonMode": true,
-    "allowAbsoluteImageUrls": false,
-    "contentBuilderMode": "notable"
-}
-```
-
-While saving, a number of things are modified in the HTML of an HTML editor so that it will work properly on the website. One of these things is that, if the system object from table (easy_objects) `wiser_save_images_relative` is set to `true`, the main domain of the website is removed from the URL of all images, so you get relative paths for images. However, you don't always want this, even if you have that option turned on. With an e-mail template, for example, you never want this, because then the images in the e-mail won't work. In such a case, you can turn this off in a specific HTML editor by setting the option `allowAbsoluteImageUrls` to true in the options of the field.
-
-## Datetime picker
-
-This type of field can be used to select a date and/or time. You can set whether it should be a date + time field (this is the default), a time-only field or a date-only field.  You can do this by filling in a JSON object in the `options` with the property `type`. You can then enter `date` or `time` as the value there. 
-
-If you want to set that the default value of the field should always be the current date and/or time, you can do so by adding this to options: `"value": "NOW()"`.
-
-The date is always stored within Wiser in the format YYYY-MM-DD and the time in the format HH:MM:SS.
-
-Example settings for a date time picker:
-```json
-{
-    "type": "date",
-    "value": "NOW()"
-}
-```
-
-You can also enter a minimum date and/or time. For example for a time picker you can do this:
-```json
-{
-    "type": "time",
-    "min": "14:00"
-}
-```
-
-## Combobox (single select)
-
-This is a dropdown into which the user can also type (and thus search or filter). A combobox can be set up in different ways. 
-
-There are 2 properties of the combobox that can always be set, namely:
-
-`useDropDownList`. When this property is set to `true`, a `kendoDropDownList` is used and otherwise a `kendoComboBox` is used. In the latter, a value can be entered to search the list of options **or** to enter a new value **or** to leave it empty. As a consequence, the list can only be opened by clicking the arrow. With a `kendoDropDownList`, the entire field can be clicked to open the list of choices and then a separate search field is displayed to filter within the choices. Only one can be selected from the available options.
-
-The second option that is always available is optionLabel. This allows you to replace the default placeholder with another text. For more information, see Kendo's [documentation](https://docs.telerik.com/kendo-ui/api/javascript/ui/dropdownlist/configuration/optionlabel#optionlabel).
-
-The other settings of this component depend on how the list of choices should be constructed. There are several options here (such as filling from a query or a fixed predefined list and more).
-
-(**Note:** _If you expand these options, also check if you need to change anything in the import module, which also uses these settings, for importing values from ComboBoxes_).
-
-### Fill from a query
-Getting your data from your own table; You can do this by entering your own query in the column `data_query`. The only requirement for this query is that it must contain two columns: `id` and `name`. The `id` column should contain the value to be stored in the database and the `name` should contain the value the user sees in Wiser. The id and name may contain the same value.
-Examples:
-```mysql
-SELECT id, name FROM easy_items ORDER BY name DESC;
-```
-You can use the ID of the opened item in this query, by using the variable `{itemId}` in the query.
-```mysql
-SELECT id, name FROM available_colors WHERE productId={itemId};
-```
-It is possible to use additional data from this query to populate other fields of the item (on which this combo box is located) when someone selects a value in the combo box. To accomplish this, you must retrieve additional information in the query and use the property `linkedFields` in the `options`. That property should then contain an array of all fields linked in this way. The query must then contain columns with exactly the same names and the item must then, of course, also contain fields with those names.
-With the property `overwriteExistingValues` you can indicate whether the values of the query of the dropdown should be taken over even if the fields on the item are already filled. This defaults to `false`, which means that only fields with no value are automatically filled.
-
-An example query and JSON of this is then this:
-```mysql
-SELECT
-    i.id,
-    i.title AS name,
-    id1.`value` AS Address,
-    id2.`value` AS Zipcode,
-    'US' AS Country
-FROM wiser_item i
-LEFT JOIN wiser_itemdetail id1 ON id1.item_id = i.id AND id1.key = 'Address'
-LEFT JOIN wiser_itemdetail id2 ON id2.item_id = i.id AND id2.key = 'zipcode'
-WHERE i.entity_type = 'customer'
-AND i.removed = 0
-ORDER BY i.title ASC
-```
-```json
-{
-    "linkedFields": ["Address", "Zipcode", "Country"],
-    "overwriteExistingValues": true
-}
-```
-Furthermore, you can also use the ID of the opened item in the query, by using the variable `{itemId}` in the query.
-
-### Fill with all items of a type
-The 2nd option to populate the data in the combo box is to display a list of all items of a particular entity type. You can do this by populating a JSON object in the options column with the following properties:
-
-| Property           | Mandatory | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                     |
-|--------------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `entityType`       | no        | The name of the entity type whose items you want to show all.                                                                                                                                                                                                                                                                                                                                                                   |
-| `searchInTitle`    | no        | This defaults to true, set to false to indicate that item titles should not be searched when someone types a value in the dropdown.                                                                                                                                                                                                                                                                                             |
-| `searchEverywhere` | no        | This defaults to false. This means that only items are shown that are linked (via `wiser_itemlink`) to the opened item. Set to true if you want to show all items of that entity type.                                                                                                                                                                                                                                          |
-| `searchFields`     | no        | Allows you to specify an array of strings. These are the names of the fields to be searched in when someone searches the combo box.                                                                                                                                                                                                                                                                                             |
-| `minLength`        | no        | This is the minimum number of characters someone must enter before searching for results. By default, this is set to 0, which means that the search is done immediately without entering anything, giving the user all the options right away. If you enter a value higher than 0 here, then a search is not performed until someone enters something. So this also means that there are initially no choices in the combo box. |
-
-Example:
-```json
-{
-    "entityType": "customer",
-    "searchInTitle": false,
-    "searchFields": ["firstname", "lastname"],
-    "searchEverywhere": true
-}
-```
-
-### Fill with fixed values
-The third option is to populate the list with fixed values by overwriting the dropdown's dataSource in the `options` column. Example:
-```json
-{
-    "dataSource": [
-        { "name": "Male", "id": "1" },
-        { "name": "Female", "id": "2" },
-        { "name": "X", "id": "3" }
-    ]
-}
-```
-
-### Fill with users
-You can also show a list of all users who can log in to Wiser, for the given client. You can show all users (by leaving out or empty userTypes) or only users of one or more types (by entering an array of values in userTypes). You can also select the logged-in user automatically, by filling the property value with "{userId}".  Example:
-```json
-{
-    "dataSource": "wiserUsers",
-    "value":"{userId}",
-    "userTypes": [ "administrators"]
-}
-```
-
-### Fill from dataselector
-You can set the property "dataSelectorId". In it, you then enter an ID of a Data Selector from wiser_data_selector. That data selector is then executed and the combobox is filled with the result. With dataTextField you can set which property contains the text value to be shown in the combobox. Example:
-```json
-{ 
-    "dataSelectorId": 7, 
-    "dataTextField": "lastname" 
-}
-```
-
-### How to store the selected value
-
-For combo-boxes and multiselects, you can set that the selected values should be stored as a link in the `wiser_itemlink` table instead of a value in the `wiser_item` detail table (which is default). To do this, you need the settings below, which work for all of the above options, as long as from them comes an ID that exists in the wiser_item table.
-
-| Property                     | Explanation                                                                                                                                                    |
-|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `saveValueAsItemLink`        | Set this option to true to enable this functionality.                                                                                                          |
-| `linkTypeNumber`             | This is the type number used in `wiser_itemlink`.                                                                                                              |
-| `currentItemIsDestinationId` | By default, the opened item is linked to the value(s) chosen in the combo box. If this value is set to true, the entered values are linked to the opened item. |
-
-**Note!** Always make sure that you define unique values for `linkTypeNumber` that are not already used by other fields!
-
-### Creating new items via combobox
-
-It is also possible to set up that users can create new items at a combobox field. If this is set, an extra button will be visible to the right of the combobox, which will open a screen to create a new item. After saving, the combobox will automatically refresh and the new item can be selected immediately.
-
-To set this up, the subobject `newItems` must be added to the options. That object will then have the following properties:
-
-| Property         | Mandatory | Explanation                                                                                                                                                                                                               |
-|------------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| `allow`          | no        | Set this value to true to enable this functionality. Default is false.                                                                                                                                                    |
-| `entityType`     | no        | The entity type for new items created via this option. If not filled, the `entityType` of the combo box is used, if it is filled. One of the 2 must always be filled, otherwise the button will not be visible.           |
-| `parentId`       | no        | Enter here the ID of any folder/item to which the new item should be linked. Default is 0.                                                                                                                                |
-| `linkTypeNumber` | no        | The type number of the link between the new item and parentId. Default is 1.                                                                                                                                              |
-| `moduleId`       | no        | The ID of the module for which the item should be created. This is not required, but if a correct number is not filled here, the item may not be visible anywhere. For master data module items, enter 700. Default is 0. |
-
-Example:
-```json
-{ 
-    "entityType": "branche",
-    "searchEverywhere": true,
-    "newItems": {
-        "allow": true,
-        "parentId": 14,
-        "linkTypeNumber": 1,
-        "entityType": "branche",
-        "moduleId": 700
-    }
-}
-```
-
-### Add button for opening the selected item
-
-To allow users to open the selected item directly (in a new window), the `allowOpeningOfSelectedItem` option can be set to `true`. In addition, the query that retrieves the data must also contain the columns `encrypted_id` and `entity_type`.
-
-This button becomes visible only if a value is also selected in the dropdown.
-
-## Multiselect
-
-This type of field basically works exactly the same as the Combobox, with the difference that here the user can make more than 1 choice.
-
-### Checkbox group
-
-A multiselect can also be used in another form, namely as a group of checkboxes. For this, there is an option called `mode` (which you can set in the `options` column) that you can give the value `checkBoxGroup`. 
-
-<TODO: image here>
-
-The image in the top (header) bar can be set using the options `mainImageId` or `mainImageUrl`. With `mainImageId` an ID from `wiser_itemfile` can be entered and with `mainImageUrl` a fixed (external) image can be entered.
-
-The different options shown can come from different sources. This works the same as for a single-select combobox field, see that documentation of the Combobox for more information.
-
-For the multiselect there an extension, namely to indicate which image should be shown for each checkbox. This can be done in several ways:
-
-1. It may be a URL. The dataSource must then contain a property `imageUrl` containing the URL to the image. This must be a full URL.
-
-2. It may be a specific image from `wiser_itemfile`. The dataSource must then contain a property `imageId` containing the ID from `wiser_itemfile`.
-
-3. It may be an image associated with an item. The dataSource must then contain a property `id` (which was required anyway for the component) containing the ID from `wiser_item`. Then there must also exist a property `imagePropertyName` containing the value from the `property_name` column of the `wiser_itemfile` table of the desired image. This property can be set in the dataSource per item, or globally in the `options`-value of the field.
-
-Example settings:
-```json
-{
-    "entityType": "PaymentMethod",
-    "searchEverywhere": true,
-    "mode": "checkBoxGroup",
-    "mainImageUrl": "https://yourwebsite.com/image.png",
-    "imagePropertyName": "icon"
-}
-```
 
 ## Action button
 
 The action button field type allows you to add buttons that perform 1 or more actions in sequence when clicked. The actions are executed in the order they are set. These buttons can be added to the Wiser item itself (for example to make a printout of the item's data) but they can also be added to 'Grids' and there they are often the most powerful, because you can then perform actions on multiple lines at once. These grids can be used in Wiser as a field type in an item (for example, to show a list of subaccounts within an account), but the action buttons can also be used as buttons in a GridView module. This is the type of module in Wiser that displays data using a table (see the documentation on modules for more information).
 
-This is a list of the available actions that can be set. Documentation on how to set each action specifically can be found [here](Modules---Dynamic-items---Action-buttons.md).
+This is a list of the available actions that can be set. Documentation on how to set each action specifically can be found [here](./Modules---Dynamic-items---Action-buttons).
 * `openUrl`: opens a URL in a new window
 * `executeQuery`: execute a query on the database
 * `openWindow`: opens a specific item from Wiser
@@ -411,9 +121,9 @@ This is a list of the available actions that can be set. Documentation on how to
 * `custom`: perform specific scripting
 * `actionConfirmDialog`: opens a confirmation dialog
 
-The above actions also have some specific settings that are described here TODO LINK. 
+The above actions also have some specific settings that are described here TODO LINK.
 
-Also, before an action is executed you can ask for input from the user in advance. For this purpose the UserParameter object is available which can be set per action. Thus, with this extended field type ActionButton you create a lot of interaction between user and the Wiser system with different types of outcomes. 
+Also, before an action is executed you can ask for input from the user in advance. For this purpose the UserParameter object is available which can be set per action. Thus, with this extended field type ActionButton you create a lot of interaction between user and the Wiser system with different types of outcomes.
 
 You can set the following properties for the button in the `options` column:
 
@@ -444,6 +154,255 @@ When an action button is deployed in a GridView module, the following additional
 | Property                      | Mandatory | Default value | Explanation                                                                                                                                                                                  |
 |-------------------------------|-----------|---------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
 | `rebuildMainGridAfterActions` | no        | false         | If this value is set to `true`, the entire grid is rebuilt after performing the action(s). This is useful if, for example, the values in the grid have changed after performing the actions. |
+
+## Chart
+
+With the 'chart' field type, it is possible within Wiser to display charts in various forms supported by the [Kendo UI Charts functionality](https://demos.telerik.com/kendo-ui/bar-charts/index). Complementing this, of course, is the ability to have these charts populated with data from database managed by Wiser.
+
+The most important property to be entered in the options field is queryId, which is the query from the table `wiser_query` used to retrieve the data.
+
+In addition, all properties from the Kendo Charts documentation can be used to display this data.
+
+Example of a funnel representation:
+```json
+{
+    "queryId": 1,
+    "title": { "text": "Leads funnel" },
+    "legend": { "visible": false },
+    "series": [
+        {
+            "type": "funnel",
+            "labels": {
+                "visible": true,
+                "background": "transparent",
+                "template": "#= category #: #= value#"
+            },
+            "colorField": "color",
+            "dynamicSlope": false,
+            "dynamicHeight": true,
+            "field": "numberofleads",
+            "categoryField": "fase"
+        }
+    ],
+    "dataSource": {
+        "sort": {
+            "field": "fase",
+            "dir": "asc"
+        }
+    }
+}
+```
+
+Example of a pie-chart representation:
+```json
+{
+    "queryId": 1,
+    "series": [
+        {
+            "type": "pie",
+            "field": "amount",
+            "categoryField": "name"
+        }
+    ],
+    "tooltip": {
+        "visible": true,
+        "format": "c",
+        "template": "#= category # - #= kendo.toString(value, 'n0') #"
+    },
+    "dataSource": {
+        "sort": {
+            "field": "name",
+            "dir": "asc"
+        },
+        "schema": {
+            "model": {
+                "fields": {
+                    "name": {
+                        "type": "string"
+                    },
+                    "amount": {
+                        "type": "number"
+                    }
+                }
+            }
+        }
+    }
+}
+```
+
+Example of a bar-chart representation:
+```json
+{
+    "queryId": 79,
+    "title": { "text": "Number of leads per month" },
+    "legend": { "visible": false },
+    "seriesDefaults": {
+        "type": "column",
+        "labels": {
+            "visible": false,
+            "background": "transparent",
+            "template": "#= dataItem.employeename #: #= value#"
+        }
+    },
+    "tooltip": {
+        "visible": true,
+        "template": "#= dataItem.employeename #: #= value#"
+    },
+    "series": [
+        {
+            "field": "numberofleads",
+            "categoryField": "month",
+            "stack": "lead",
+            "colorField": "leadscolor",
+            "name": "#= group.value #"
+        },
+        {
+            "field": "numberofprospects",
+            "categoryField": "month",
+            "stack": "prospect",
+            "colorField": "prospectscolor",
+            "name": "#= group.value #"
+        },
+        {
+            "field": "numberdealsclosed",
+            "categoryField": "month",
+            "stack": "closed",
+            "colorField": "closedcolor",
+            "name": "#= group.value #"
+        }
+    ],
+    "dataSource": {
+        "group": {
+            "field": "employeename"
+        }
+    }
+}
+```
+
+## Checkbox (or switch)
+
+This type of field involves a yes/no or on/off value. If you don't set anything, it just becomes a "normal" checkbox.
+
+The field can also be set as a switch with an image. To set this you need to set the `mode` option to `switch` and you can add an `imageId` to load an image from the `wiser_itemfile` table, or an `imageUrl` to load an external image.
+
+Examples:
+```json
+{
+    "mode": "switch",
+    "imageId": 115
+}
+```
+
+```json
+{
+    "mode": "switch",
+    "imageUrl": "https://yoururl.com/image.png"
+}
+```
+
+## Color picker
+
+This field results in the "default" color picker from Kendo. We have not added any additional functionality to this except of course that the data is saved and loaded from the Wiser database. You can read [here](https://docs.telerik.com/kendo-ui/api/javascript/ui/colorpicker?_ga=2.100572318.1618096245.1569232989-491386288.1525267708#configuration) what you can additionally set up and [here](https://demos.telerik.com/kendo-ui/colorpicker/index) are some demos.
+
+## Combobox (single select)
+
+This is a dropdown into which the user can also type (and thus search or filter). A combobox can be set up in different ways.
+
+There are 2 properties of the combobox that can always be set, namely:
+
+`useDropDownList`. When this property is set to `true`, a `kendoDropDownList` is used and otherwise a `kendoComboBox` is used. In the latter, a value can be entered to search the list of options **or** to enter a new value **or** to leave it empty. As a consequence, the list can only be opened by clicking the arrow. With a `kendoDropDownList`, the entire field can be clicked to open the list of choices and then a separate search field is displayed to filter within the choices. Only one can be selected from the available options.
+
+The second option that is always available is optionLabel. This allows you to replace the default placeholder with another text. For more information, see Kendo's [documentation](https://docs.telerik.com/kendo-ui/api/javascript/ui/dropdownlist/configuration/optionlabel#optionlabel).
+
+The other settings of this component depend on how the list of choices should be constructed. There are several options here (such as filling from a query or a fixed predefined list and more).
+
+(**Note:** _If you expand these options, also check if you need to change anything in the import module, which also uses these settings, for importing values from ComboBoxes).
+
+## Dataselector
+
+This type of field displays a button that opens the Wiser 'data selector module' in a popup via an iframe. If an ID of a data selector is already stored in this field, that data selector is opened and otherwise a new, empty, data selector is displayed. When saving the data selector, its ID is stored in a hidden field located above the button. When the user saves the item itself, that ID is also stored in `wiser_itemdetail`.
+
+The default text of the button is "Bewerken", but the text can be modified in this way:
+```json
+{ "text": "Open data selector" }
+```
+
+## Datetime picker
+
+This type of field can be used to select a date and/or time. You can set whether it should be a date + time field (this is the default), a time-only field or a date-only field.  You can do this by filling in a JSON object in the `options` with the property `type`. You can then enter `date` or `time` as the value there.
+
+If you want to set that the default value of the field should always be the current date and/or time, you can do so by adding this to options: `"value": "NOW()"`.
+
+The date is always stored within Wiser in the format YYYY-MM-DD and the time in the format HH:MM:SS.
+
+Example settings for a date time picker:
+```json
+{
+    "type": "date",
+    "value": "NOW()"
+}
+```
+
+You can also enter a minimum date and/or time. For example for a time picker you can do this:
+```json
+{
+    "type": "time",
+    "min": "14:00"
+}
+```
+
+## Empty (placing fixed HTML)
+
+This type of field is intended to add "empty" blocks to the screen, for example, so that blocks can be better aligned or space can be made between two fields. Useful for padding a line, for example.
+
+By setting the `default_value`, fixed HTML can be shown in the empty block. So you can also show static information in such a field. Or use custom scripting to make this information dynamic.
+
+When creating an Empty type, it is important to fill in the 'Eigenschap naam' `property_name` with, for example, 'filler' to clarify what the field is used for. 'filler' is used when the field's purpose is to improve visualising the other fields.
+
+A query can also be set up through the `data_query` column or by adding a `queryId` to the `options`. In this query, `{itemId}` can be used to do something with the currently opened item. The results of this query can then be set as a variables in `default_value`.
+
+## File-upload
+
+This is a component that allows adding files to the `wiser_itemfile` table. This is a Telerik Kendo UI component, you can view its documentation [here](https://docs.telerik.com/kendo-ui/api/javascript/ui/upload?_ga=2.59087021.1618096245.1569232989-491386288.1525267708#configuration).
+
+By default, users can upload multiple files. If you want them to be able to upload only 1 file (per field), set the `multiple` option to `false`.
+
+By default, it is only possible to upload files, but there is also a setting to indicate that users can add a URL to a file. To use that, enter the  `"showAddFileUrlButton": true` option.
+
+Also by default, files uploaded via this field are marked as `protected`, which means that they can only be opened/downloaded via a temporary encrypted ID, to prevent users from downloading files by trying out random IDs. To disable this feature, set the option `filesCanBeAccessedPublicly` to `true`. This is not important in Wiser itself, because files can never be downloaded without authentication there, but it is important for any publicly accessible websites that use the GCL and run on the same database. The GCL has endpoints/URLs for download files from `wiser_itemfile` tables, if the column `protected` is not set to `1`, then anyone can download any file that they know (or guess) the ID of. So make sure you only use this option when you know for sure that files that will be uploaded here do not contain sensitive data. It's also recommended to add a description to this field that warns people that upload files here to never upload files with sensitive information there.
+
+Files are stored in the database by default. It is also possible to store them physically on server(s) by uploading them via FTP.  The FTP data can be set via the master data module, create a folder there and add an entry of type `ftp_configuration` in that folder for each client server. If the particular Wiser setup does not already have this type, add it to `wiser_entity `and `wiser_entityproperty`. Then for each field, where files should not be added to the database, add the option `"useFtp" : true`. You can also set a subfolder where the images should be placed, using this option: `"uploadDirectory" : "folder/subfolder"`.
+
+You can also add validation if you want users to be able to upload only files with certain extensions by setting the validation property as in the full example below:
+
+```json
+{
+    "validation": {
+        "allowedExtensions": [".jpg", ".jpeg", ".png", ".bmp", ".gif"]
+    },
+    "showAddFileUrlButton" : true,
+    "multiple": false,
+    "useFtp": true,
+    "uploadDirectory": "folder/subfolder"
+}
+```
+
+### Readonly option
+
+It is also possible with this component to retrieve files by query and display them. For example to display a list of documents linked to the opened item. To do this, fill in the property `queryId` with a query from the table `wiser_query`. If this option is used, it is no longer possible to upload files. This query should contain the same columns as in the example below:
+
+```mysql
+SELECT 
+    id AS fileId,
+    item_id AS itemId,
+    file_name AS name,
+    title,
+    added_on,
+    IFNULL(OCTET_LENGTH(content), 0) AS size,
+    extension
+FROM `wiser_itemfile`
+WHERE item_id = {itemId}
+```
 
 ## Grid
 
@@ -539,7 +498,7 @@ Items in a grid can also be opened by double-clicking on the row (if no specific
 
 ### Option 3: Fill grid with non-predefined details of an item
 
-It is possible to set a grid so that it shows all properties of a particular group from `wiser_itemdetail` of the corresponding item. For this the property `fieldGroupName` must be set, no other settings are required. 
+It is possible to set a grid so that it shows all properties of a particular group from `wiser_itemdetail` of the corresponding item. For this the property `fieldGroupName` must be set, no other settings are required.
 
 This is useful for cases where dynamic fields are added by imports, for example. If you do not know in advance what kind of fields/properties an item might have, you cannot add rules for it to `wiser_entityproperty`. To still make these properties manageable, the grid can be used with this setup.
 
@@ -758,6 +717,46 @@ Example of grid settings with a progress bar:
 }
 ```
 
+## HTMLEditor
+
+This is a field that allows rich content to be managed through a WYSIWYG editor. HTML can also be worked with via the source tab. Like all other fields, you can use all [options that Kendo offers by default](https://docs.telerik.com/kendo-ui/api/javascript/ui/editor). As well as the [various tools](https://demos.telerik.com/kendo-ui/editor/all-tools) you want to make available in the editor. All of Kendo's standard tools are available here, along with some additional tools offered by Wiser. The tools from Kendo can be entered as a string (with quotes), but the additional (Wiser) tools cannot. So for example, for a standard tool you add this to the array: `"bold"`, but for a Wiser tool you enter that without quotes: `imageTool`. Here is a list of our own created tools:
+
+| Name                  | Explanation                                                                                                                                                                                                                     |
+|-----------------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `imageTool`           | This tool opens Wiser's default screen that allows you to add images.                                                                                                                                                           |
+| `templateTool`        | This tool opens the standard Wiser screen that allows you to add HTML templates. This is not the "templates module," but it allows you to add individual HTML templates, which the client can then use to create their content. |
+| `dynamicContentTool`  | This tool opens Wiser's default screen that allows you to add dynamic content.                                                                                                                                                  |
+| `htmlSourceTool`      | This tool opens a new window containing the HTML code of the field. This is loaded into Codemirror, making it finer to work with.                                                                                               |
+| `wiserMaximizeEditor` | This tool makes the HTML editor fullscreen.                                                                                                                                                                                     |
+| `contentBuilderTool`  | This tool allows you to open the HTML in a content builder window. This is a different kind of editor that gives you other options and is even more user-friendly for formatting entire pages (via WYSIWYG).                    |
+| `entityBlockTool`     | This tool can be used to add an entity block to the HTML.                                                                                                                                                                       |
+
+There is also the option mode that allows you to determine default sets of tools. These are the possible options:
+
+| Value | Included tools                                                                                                                                                                                                  |
+|-------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| 1     | bold<br>italic<br>underline<br>strikethrough<br>maximizeTool                                                                                                                                                    |
+| 2     | As value 1, supplemented by:<br>justifyLeft<br><br>justifyCenter<br>justifyRight<br>justifyFull<br>insertUnorderedList<br>insertOrderedList<br>indent<br>outdent<br>createLink<br>unlink<br>youTubeTool         |
+| 3     | As value 2, supplemented by:<br>tableWizard<br>createTable<br>addRowAbove<br>addRowBelow<br>addColumnLeft<br>addColumnRight<br>deleteRow<br>deleteColumn<br>contentBuilderTool (basic)                          |
+| 4     | As value 1, supplemented by:<br>contentBuilderTool (notable)<br>htmlSourceTool<br>contentBuilderTool (basic)                                                                                                    |
+| 99    | As value 3, supplemented by:<br>imageTool<br>templateTool<br>dynamicContentTool<br>subscript<br>superscript<br>htmlSourceTool<br>formatting<br>cleanFormatting<br>fontName<br>fontSiz<br>foreColor<br>backColor |
+
+By default, an HTML editor is simply displayed inline. It is possible to set it to show only a button. This button then opens a new window in which the html-editor is displayed. To activate this operation, you can set the property buttonMode to `true`.
+
+With mode 99 by default there is a small button in the editor for a content builder. By default, this button doesn't really stand out. If you want it to stand out more, you can set the `contentBuilderMode` option to `notable`, then it will appear at the front of the toolbar with text attached.
+
+Example `options`:
+```json
+{ 
+    "mode": 2, 
+    "buttonMode": true,
+    "allowAbsoluteImageUrls": false,
+    "contentBuilderMode": "notable"
+}
+```
+
+While saving, a number of things are modified in the HTML of an HTML editor so that it will work properly on the website. One of these things is that, if the system object from table (easy_objects) `wiser_save_images_relative` is set to `true`, the main domain of the website is removed from the URL of all images, so you get relative paths for images. However, you don't always want this, even if you have that option turned on. With an e-mail template, for example, you never want this, because then the images in the e-mail won't work. In such a case, you can turn this off in a specific HTML editor by setting the option `allowAbsoluteImageUrls` to true in the options of the field.
+
 ## Iframe
 
 This component allows an iframe with a dynamic URL to be placed on an item. A query can be entered in the `data_query` column and a URL in the `default_value` column. The URL can then contain variables that are then replaced with the results of the query. Any column that is returned from the query can be used in it. If the query returns multiple records, only the first record is used and the rest are ignored.
@@ -777,74 +776,6 @@ The final URL loaded into the Iframe is then:
 https://www.yourdomain.com/test/?value=123&anothervalue=abc
 ```
 
-## Checkbox (or switch)
-
-This type of field involves a yes/no or on/off value. If you don't set anything, it just becomes a "normal" checkbox. 
-
-The field can also be set as a switch with an image. To set this you need to set the `mode` option to `switch` and you can add an `imageId` to load an image from the `wiser_itemfile` table, or an `imageUrl` to load an external image.
-
-Examples:
-```json
-{
-    "mode": "switch",
-    "imageId": 115
-}
-```
-
-```json
-{
-    "mode": "switch",
-    "imageUrl": "https://yoururl.com/image.png"
-}
-```
-
-## Color-picker
-
-This field results in the "default" color picker from Kendo. We have not added any additional functionality to this except of course that the data is saved and loaded from the Wiser database. You can read [here](https://docs.telerik.com/kendo-ui/api/javascript/ui/colorpicker?_ga=2.100572318.1618096245.1569232989-491386288.1525267708#configuration) what you can additionally set up and [here](https://demos.telerik.com/kendo-ui/colorpicker/index) are some demos.
-
-## File-upload
-
-This is a component that allows adding files to the `wiser_itemfile` table. This is a Telerik Kendo UI component, you can view its documentation [here](https://docs.telerik.com/kendo-ui/api/javascript/ui/upload?_ga=2.59087021.1618096245.1569232989-491386288.1525267708#configuration). 
-
-By default, users can upload multiple files. If you want them to be able to upload only 1 file (per field), set the `multiple` option to `false`.
-
-By default, it is only possible to upload files, but there is also a setting to indicate that users can add a URL to a file. To use that, enter the  `"showAddFileUrlButton": true` option.
-
-Also by default, files uploaded via this field are marked as `protected`, which means that they can only be opened/downloaded via a temporary encrypted ID, to prevent users from downloading files by trying out random IDs. To disable this feature, set the option `filesCanBeAccessedPublicly` to `true`. This is not important in Wiser itself, because files can never be downloaded without authentication there, but it is important for any publicly accessible websites that use the GCL and run on the same database. The GCL has endpoints/URLs for download files from `wiser_itemfile` tables, if the column `protected` is not set to `1`, then anyone can download any file that they know (or guess) the ID of. So make sure you only use this option when you know for sure that files that will be uploaded here do not contain sensitive data. It's also recommended to add a description to this field that warns people that upload files here to never upload files with sensitive information there.
-
-Files are stored in the database by default. It is also possible to store them physically on server(s) by uploading them via FTP.  The FTP data can be set via the master data module, create a folder there and add an entry of type `ftp_configuration` in that folder for each client server. If the particular Wiser setup does not already have this type, add it to `wiser_entity `and `wiser_entityproperty`. Then for each field, where files should not be added to the database, add the option `"useFtp" : true`. You can also set a subfolder where the images should be placed, using this option: `"uploadDirectory" : "folder/subfolder"`.
-
-You can also add validation if you want users to be able to upload only files with certain extensions by setting the validation property as in the full example below:
-
-```json
-{
-    "validation": {
-        "allowedExtensions": [".jpg", ".jpeg", ".png", ".bmp", ".gif"]
-    },
-    "showAddFileUrlButton" : true,
-    "multiple": false,
-    "useFtp": true,
-    "uploadDirectory": "folder/subfolder"
-}
-```
-
-**Readonly option**
-
-It is also possible with this component to retrieve files by query and display them. For example to display a list of documents linked to the opened item. To do this, fill in the property `queryId` with a query from the table `wiser_query`. If this option is used, it is no longer possible to upload files. This query should contain the same columns as in the example below:
-
-```mysql
-SELECT 
-    id AS fileId,
-    item_id AS itemId,
-    file_name AS name,
-    title,
-    added_on,
-    IFNULL(OCTET_LENGTH(content), 0) AS size,
-    extension
-FROM `wiser_itemfile`
-WHERE item_id = {itemId}
-```
-
 ## Image-upload
 
 This is the same kind of component as `File-upload`, but with a different template and default validation. Therefore, see also the `file-upload` section above for possible additional settings.
@@ -860,26 +791,28 @@ Additional image-upload properties for the option field:
 | `useAmazonS3`        | Set to `true` to save the image in an Amazon S3 bucket. If this property is set to `true`, the property `amazonS3BucketName` becomes required.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                            |
 | `amazonS3BucketName` | The name of the bucket in Amazon S3. This property is required if `useAmazonS3` is set to `true`.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                         |
 
-## Empty (placing fixed HTML)
+## Input
+This is a default 1-line text field. 
 
-This type of field is intended to add "empty" blocks to the screen, for example, so that blocks can be better aligned or space can be made between two fields. Useful for padding a line, for example.
+### URL option
 
-By setting the `default_value`, fixed HTML can be shown in the empty block. So you can also show static information in such a field. Or use custom scripting to make this information dynamic.
+It is possible to set this input-box to contain a url. This can be done by setting the value `type` to `url` in the `options` field. An extra button will appear next to the text field which can be clicked to open the entered link. It is also possible to add a `prefix` and `suffix`. The prefix is something that is added at the front of the URL before opening and suffix is added at the back of the URL upon opening. Example:
 
-When creating an Empty type, it is important to fill in the 'Eigenschap naam' `property_name` with, for example, 'filler' to clarify what the field is used for. 'filler' is used when the field's purpose is to improve visualising the other fields.
-
-A query can also be set up through the `data_query` column or by adding a `queryId` to the `options`. In this query, `{itemId}` can be used to do something with the currently opened item. The results of this query can then be set as a variables in `default_value`.
-
-## Dataselector
-
-This type of field displays a button that opens the Wiser 'data selector module' in a popup via an iframe. If an ID of a data selector is already stored in this field, that data selector is opened and otherwise a new, empty, data selector is displayed. When saving the data selector, its ID is stored in a hidden field located above the button. When the user saves the item itself, that ID is also stored in `wiser_itemdetail`.
-
-The default text of the button is "Bewerken", but the text can be modified in this way:
 ```json
-{ "text": "Open data selector" }
+{
+   "type": "url",
+   "prefix": "https://www.yourwebsite.com/",
+   "suffix": "?opened-from-wiser=1",
+   "skipOpenUrlDialog": false
+}
 ```
 
-## Item-linker
+By default, when the user opens this URL, a question is asked whether they want to open the link within Wiser (in an iframe in a Kendo Window), or in a new window (new tab in browser). This question can be disabled by setting the `skipOpenUrlDialog` option to `true`.  It is recommended to set this option to true if there are links to internal websites in the field in question, because many websites are protected against loading within an iframe from another domain.
+
+### Save on pressing Enter
+Furthermore, it is also possible to set that the corresponding item is saved as soon as the user presses `enter` in the field. To do so, set the `saveOnEnter` option to `true`.
+
+## Item linker
 This is a field showing a tree structure including checkboxes of available items. This allows the user to quickly create links to items in the tree by checking the checkboxes. The selected items are also displayed in a grid.
 
 You can set a number of things in the options column:
@@ -933,138 +866,71 @@ Example of settings for linked item:
 }
 ```
 
-## QR
-This allows a QR code to be generated and displayed directly. A query must then be entered in the data_query column with the value of the QR code. This can be a URL or plain text.
+## Multiselect
 
-Furthermore, the following options are available:
+This type of field basically works exactly the same as the Combobox, with the difference that here the user can make more than 1 choice.
 
-| Column | Mandatory | Explanation                                                                                                                    |
-|--------|-----------|--------------------------------------------------------------------------------------------------------------------------------|
-| `size` | No        | The size in pixels of the image. The image is always square, so this value is used for height and width. Default value is 250. |
+### Checkbox group
 
-## Chart
+A multiselect can also be used in another form, namely as a group of checkboxes. For this, there is an option called `mode` (which you can set in the `options` column) that you can give the value `checkBoxGroup`.
 
-With the 'chart' field type, it is possible within Wiser to display charts in various forms supported by the [Kendo UI Charts functionality](https://demos.telerik.com/kendo-ui/bar-charts/index). Complementing this, of course, is the ability to have these charts populated with data from database managed by Wiser.
+<TODO: image here>
 
-The most important property to be entered in the options field is queryId, which is the query from the table `wiser_query` used to retrieve the data.
+The image in the top (header) bar can be set using the options `mainImageId` or `mainImageUrl`. With `mainImageId` an ID from `wiser_itemfile` can be entered and with `mainImageUrl` a fixed (external) image can be entered.
 
-In addition, all properties from the Kendo Charts documentation can be used to display this data. 
+The different options shown can come from different sources. This works the same as for a single-select combobox field, see that documentation of the Combobox for more information.
 
-Example of a funnel representation:
+For the multiselect there an extension, namely to indicate which image should be shown for each checkbox. This can be done in several ways:
+
+1. It may be a URL. The dataSource must then contain a property `imageUrl` containing the URL to the image. This must be a full URL.
+
+2. It may be a specific image from `wiser_itemfile`. The dataSource must then contain a property `imageId` containing the ID from `wiser_itemfile`.
+
+3. It may be an image associated with an item. The dataSource must then contain a property `id` (which was required anyway for the component) containing the ID from `wiser_item`. Then there must also exist a property `imagePropertyName` containing the value from the `property_name` column of the `wiser_itemfile` table of the desired image. This property can be set in the dataSource per item, or globally in the `options`-value of the field.
+
+Example settings:
 ```json
 {
-    "queryId": 1,
-    "title": { "text": "Leads funnel" },
-    "legend": { "visible": false },
-    "series": [
-        {
-            "type": "funnel",
-            "labels": {
-                "visible": true,
-                "background": "transparent",
-                "template": "#= category #: #= value#"
-            },
-            "colorField": "color",
-            "dynamicSlope": false,
-            "dynamicHeight": true,
-            "field": "numberofleads",
-            "categoryField": "fase"
-        }
-    ],
-    "dataSource": {
-        "sort": {
-            "field": "fase",
-            "dir": "asc"
-        }
-    }
+    "entityType": "PaymentMethod",
+    "searchEverywhere": true,
+    "mode": "checkBoxGroup",
+    "mainImageUrl": "https://yourwebsite.com/image.png",
+    "imagePropertyName": "icon"
 }
 ```
 
-Example of a pie-chart representation:
-```json
-{
-    "queryId": 1,
-    "series": [
-        {
-            "type": "pie",
-            "field": "amount",
-            "categoryField": "name"
-        }
-    ],
-    "tooltip": {
-        "visible": true,
-        "format": "c",
-        "template": "#= category # - #= kendo.toString(value, 'n0') #"
-    },
-    "dataSource": {
-        "sort": {
-            "field": "name",
-            "dir": "asc"
-        },
-        "schema": {
-            "model": {
-                "fields": {
-                    "name": {
-                        "type": "string"
-                    },
-                    "amount": {
-                        "type": "number"
-                    }
-                }
-            }
-        }
-    }
-}
-```
+## Numeric input
 
-Example of a bar-chart representation:
-```json
-{
-    "queryId": 79,
-    "title": { "text": "Number of leads per month" },
-    "legend": { "visible": false },
-    "seriesDefaults": {
-        "type": "column",
-        "labels": {
-            "visible": false,
-            "background": "transparent",
-            "template": "#= dataItem.employeename #: #= value#"
-        }
-    },
-    "tooltip": {
-        "visible": true,
-        "template": "#= dataItem.employeename #: #= value#"
-    },
-    "series": [
-        {
-            "field": "numberofleads",
-            "categoryField": "month",
-            "stack": "lead",
-            "colorField": "leadscolor",
-            "name": "#= group.value #"
-        },
-        {
-            "field": "numberofprospects",
-            "categoryField": "month",
-            "stack": "prospect",
-            "colorField": "prospectscolor",
-            "name": "#= group.value #"
-        },
-        {
-            "field": "numberdealsclosed",
-            "categoryField": "month",
-            "stack": "closed",
-            "colorField": "closedcolor",
-            "name": "#= group.value #"
-        }
-    ],
-    "dataSource": {
-        "group": {
-            "field": "employeename"
-        }
-    }
-}
-```
+This is a field where you can enter a number/number. This can also be used for prices, percentages or other numeric formats. Examples can be found in the [Kendo documentation](https://demos.telerik.com/kendo-ui/numerictextbox/index).
+
+| Property      | Mandatory | Default value | Explanation                                                                                                                                                                                                                                                                                         |
+|---------------|-----------|---------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `culture`     | no        | nl-NL         | This allows you to specify which country the format should be set for. This causes you to see for example a comma for decimals, or a period, depending on the country set. Currently you can only use en-US and nl-NL. For other countries, additional javascript needs to be loaded into Wiser.    |
+| `decimals`    | no        |               | Specify how many decimal places the entered value may contain.                                                                                                                                                                                                                                      |
+| `round`       | no        | true          | Specify whether entered values should be rounded (true) or truncated (false) when a limit of number of decimal places is set.                                                                                                                                                                       |
+| `factor`      | no        | 1             | The factor by which the entered value should be multiplied. This can be useful if you want to store a different value in the database than the one shown to the user.<br><br>For example, if the database stores 15 and the value of factor is set to 100 then the user will see 1500 in the field. |
+| `format`      | no        | n             | The format to use to display the value to the user. You can find more information about it here: [Number Formatting                                                                                                                                                                                 | Kendo UI](https://docs.telerik.com/kendo-ui/framework/globalization/numberformatting). Use format "#" to display a whole number! |
+| `max`         | no        |               | The highest value the user is allowed to enter.                                                                                                                                                                                                                                                     |
+| `min`         | no        |               | The lowest value the user is allowed to enter.                                                                                                                                                                                                                                                      |
+| `step`        | no        | 1             | How much to add or subtract to the current value when the user uses the arrows to increase or decrease the value.                                                                                                                                                                                   |
+| `saveOnEnter` | no        | false         | It is also possible to set that the opened item is saved as soon as the user presses enter in the this field. To do so, set the saveOnEnter option to true                                                                                                                                          |
+
+Some examples:<br>
+Price/Currency: `{ "decimals": 2, "format": "c" }` shows _€ 12,50_<br>
+Percentage: `{ "decimals": 0, "format": "# \\%" }` shows _10%_<br>
+Weight in kg: `{ "decimals": 2, "format": "#.00 kg" }` shows _50,12 kg_<br>
+
+## Secure input
+
+This type of field can be used for values that need to be stored securely. For example, you can use this for storing passwords. Here you can choose whether the value should be stored as hash or encrypted.
+
+You can set the following things in options:
+
+| Property         | Mandatory | Default value | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                             |
+|------------------|-----------|---------------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `type`           | No        | text          | Allows you to change the type of the HTML input element. For password fields you can enter password here, for example.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                  |
+| `securityMethod` | No        | GCL_SHA512    | Use this option to define how the value should be stored. The following options are available: <br><br>GCL_SHA512: Store the value as a hash with salt. This then uses the StringExtensions.ToSha512ForPasswords() functionality in the GCL. This automatically adds a random salt to the same hash, eliminating the need for an extra column in the database. <br><br>GCL_AES: To encrypt the value with AES. This uses the StringExtensions.EncryptWithAesWithSalt() function of the GCL. If you use this, you can also provide a passphrase / encryption key in the SecurityKey property.<br><br>AES: To encrypt the value with AES. This option works much the same as GCL_AES, except that with this function the result is always the same because no random salt is used. This uses the StringExtensions.EncryptWithAes() function from the GCL. |
+| `securityKey`    | No        |               | This option is used only for encryption methods, not for hashes. It is empty by default. The functions "GCL_AES" and "AES" use a default key (which is configurable by application) which is used when you leave this value empty here.                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 |
 
 ## Scheduler
 
@@ -1087,6 +953,159 @@ A calendar can also have resources, which are for example meeting rooms, people 
 | `text`  | yes       | The name of the resource. For example, 'Speaking Room X'.                                                                                             |
 
 Furthermore, you can also use all the settings described in Kendo's documentation.
+
+## Textbox
+
+This is a standard text field that can contain multiple lines. You can specify the type of text here. If you set nothing, it will be a default text field, if you set something, [CodeMirror](https://codemirror.net/) will be used. You can set this in the property `type` and you can set one of the following options:
+
+* css
+* javascript
+* mysql
+* xml
+* html
+* json
+
+Example option field:
+```json
+{
+   "type": "mysql"
+}
+```
+
+### Fill from a query
+Getting your data from your own table; You can do this by entering your own query in the column `data_query`. The only requirement for this query is that it must contain two columns: `id` and `name`. The `id` column should contain the value to be stored in the database and the `name` should contain the value the user sees in Wiser. The id and name may contain the same value.
+Examples:
+```mysql
+SELECT id, name FROM easy_items ORDER BY name DESC;
+```
+You can use the ID of the opened item in this query, by using the variable `{itemId}` in the query.
+```mysql
+SELECT id, name FROM available_colors WHERE productId={itemId};
+```
+It is possible to use additional data from this query to populate other fields of the item (on which this combo box is located) when someone selects a value in the combo box. To accomplish this, you must retrieve additional information in the query and use the property `linkedFields` in the `options`. That property should then contain an array of all fields linked in this way. The query must then contain columns with exactly the same names and the item must then, of course, also contain fields with those names.
+With the property `overwriteExistingValues` you can indicate whether the values of the query of the dropdown should be taken over even if the fields on the item are already filled. This defaults to `false`, which means that only fields with no value are automatically filled.
+
+An example query and JSON of this is then this:
+```mysql
+SELECT
+    i.id,
+    i.title AS name,
+    id1.`value` AS Address,
+    id2.`value` AS Zipcode,
+    'US' AS Country
+FROM wiser_item i
+LEFT JOIN wiser_itemdetail id1 ON id1.item_id = i.id AND id1.key = 'Address'
+LEFT JOIN wiser_itemdetail id2 ON id2.item_id = i.id AND id2.key = 'zipcode'
+WHERE i.entity_type = 'customer'
+AND i.removed = 0
+ORDER BY i.title ASC
+```
+```json
+{
+    "linkedFields": ["Address", "Zipcode", "Country"],
+    "overwriteExistingValues": true
+}
+```
+Furthermore, you can also use the ID of the opened item in the query, by using the variable `{itemId}` in the query.
+
+### Fill with all items of a type
+The 2nd option to populate the data in the combo box is to display a list of all items of a particular entity type. You can do this by populating a JSON object in the options column with the following properties:
+
+| Property           | Mandatory | Explanation                                                                                                                                                                                                                                                                                                                                                                                                                     |
+|--------------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `entityType`       | no        | The name of the entity type whose items you want to show all.                                                                                                                                                                                                                                                                                                                                                                   |
+| `searchInTitle`    | no        | This defaults to true, set to false to indicate that item titles should not be searched when someone types a value in the dropdown.                                                                                                                                                                                                                                                                                             |
+| `searchEverywhere` | no        | This defaults to false. This means that only items are shown that are linked (via `wiser_itemlink`) to the opened item. Set to true if you want to show all items of that entity type.                                                                                                                                                                                                                                          |
+| `searchFields`     | no        | Allows you to specify an array of strings. These are the names of the fields to be searched in when someone searches the combo box.                                                                                                                                                                                                                                                                                             |
+| `minLength`        | no        | This is the minimum number of characters someone must enter before searching for results. By default, this is set to 0, which means that the search is done immediately without entering anything, giving the user all the options right away. If you enter a value higher than 0 here, then a search is not performed until someone enters something. So this also means that there are initially no choices in the combo box. |
+
+Example:
+```json
+{
+    "entityType": "customer",
+    "searchInTitle": false,
+    "searchFields": ["firstname", "lastname"],
+    "searchEverywhere": true
+}
+```
+
+### Fill with fixed values
+The third option is to populate the list with fixed values by overwriting the dropdown's dataSource in the `options` column. Example:
+```json
+{
+    "dataSource": [
+        { "name": "Male", "id": "1" },
+        { "name": "Female", "id": "2" },
+        { "name": "X", "id": "3" }
+    ]
+}
+```
+
+### Fill with users
+You can also show a list of all users who can log in to Wiser, for the given client. You can show all users (by leaving out or empty userTypes) or only users of one or more types (by entering an array of values in userTypes). You can also select the logged-in user automatically, by filling the property value with "{userId}".  Example:
+```json
+{
+    "dataSource": "wiserUsers",
+    "value":"{userId}",
+    "userTypes": [ "administrators"]
+}
+```
+
+### Fill from dataselector
+You can set the property "dataSelectorId". In it, you then enter an ID of a Data Selector from wiser_data_selector. That data selector is then executed and the combobox is filled with the result. With dataTextField you can set which property contains the text value to be shown in the combobox. Example:
+```json
+{ 
+    "dataSelectorId": 7, 
+    "dataTextField": "lastname" 
+}
+```
+
+### How to store the selected value
+
+For combo-boxes and multiselects, you can set that the selected values should be stored as a link in the `wiser_itemlink` table instead of a value in the `wiser_item` detail table (which is default). To do this, you need the settings below, which work for all of the above options, as long as from them comes an ID that exists in the wiser_item table.
+
+| Property                     | Explanation                                                                                                                                                    |
+|------------------------------|----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `saveValueAsItemLink`        | Set this option to true to enable this functionality.                                                                                                          |
+| `linkTypeNumber`             | This is the type number used in `wiser_itemlink`.                                                                                                              |
+| `currentItemIsDestinationId` | By default, the opened item is linked to the value(s) chosen in the combo box. If this value is set to true, the entered values are linked to the opened item. |
+
+**Note!** Always make sure that you define unique values for `linkTypeNumber` that are not already used by other fields!
+
+### Creating new items via combobox
+
+It is also possible to set up that users can create new items at a combobox field. If this is set, an extra button will be visible to the right of the combobox, which will open a screen to create a new item. After saving, the combobox will automatically refresh and the new item can be selected immediately.
+
+To set this up, the subobject `newItems` must be added to the options. That object will then have the following properties:
+
+| Property         | Mandatory | Explanation                                                                                                                                                                                                               |
+|------------------|-----------|---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| `allow`          | no        | Set this value to true to enable this functionality. Default is false.                                                                                                                                                    |
+| `entityType`     | no        | The entity type for new items created via this option. If not filled, the `entityType` of the combo box is used, if it is filled. One of the 2 must always be filled, otherwise the button will not be visible.           |
+| `parentId`       | no        | Enter here the ID of any folder/item to which the new item should be linked. Default is 0.                                                                                                                                |
+| `linkTypeNumber` | no        | The type number of the link between the new item and parentId. Default is 1.                                                                                                                                              |
+| `moduleId`       | no        | The ID of the module for which the item should be created. This is not required, but if a correct number is not filled here, the item may not be visible anywhere. For master data module items, enter 700. Default is 0. |
+
+Example:
+```json
+{ 
+    "entityType": "branche",
+    "searchEverywhere": true,
+    "newItems": {
+        "allow": true,
+        "parentId": 14,
+        "linkTypeNumber": 1,
+        "entityType": "branche",
+        "moduleId": 700
+    }
+}
+```
+
+### Add button for opening the selected item
+
+To allow users to open the selected item directly (in a new window), the `allowOpeningOfSelectedItem` option can be set to `true`. In addition, the query that retrieves the data must also contain the columns `encrypted_id` and `entity_type`.
+
+This button becomes visible only if a value is also selected in the dropdown.
 
 ## Timeline
 
@@ -1120,6 +1139,15 @@ Sample settings for timeline:
     "disableOpeningOfItems": false
 }
 ```
+
+## QR
+This allows a QR code to be generated and displayed directly. A query must then be entered in the data_query column with the value of the QR code. This can be a URL or plain text.
+
+Furthermore, the following options are available:
+
+| Column | Mandatory | Explanation                                                                                                                    |
+|--------|-----------|--------------------------------------------------------------------------------------------------------------------------------|
+| `size` | No        | The size in pixels of the image. The image is always square, so this value is used for height and width. Default value is 250. |
 
 # Custom scripting for a field
 For each field, you can execute custom JavaScript that applies only to that specific field. For example, this can be used to adjust the value of field Y based on a change in field X (such as automatically filling in street name after entering zip code and house number).
@@ -1209,10 +1237,10 @@ findAddress(false);
 # Dependencies on fields
 Fields can be made interdependent in Wiser. This means that something happens to a field as soon as the value of another field meets certain conditions. These dependencies can be managed in the table `wiser_entityproperty` through the following columns:
 
-**depends_on_field**
+## The `depends_on_field` column
 Here you can enter the `property_name` of the field that this field should become dependent on. You can also enter the `display_name` if the  `property_name`is empty.
 
-**depends_on_action**
+## The `depends_on_action` column
 Here you can determine what to do with the field. By default, the action `toggle-visibility` is used. These are the possible actions:
 
 | Action              | Explanation                                                                                                                                                                            |
@@ -1220,7 +1248,7 @@ Here you can determine what to do with the field. By default, the action `toggle
 | `toggle-visibility` | This can be set to make this field (in)visible based on values from another field.                                                                                                     |
 | `refresh`           | Allows you to set this field to refresh when the value of the set field changes. This only works for fields where external data is loaded, such as a combo box or a sub-entities grid. |
 
-**depends_on_operator**
+## The `depends_on_operator` column
 This only applies when the `toggle-visibility` action is used. Here you must then fill in how to compare. One of the following options can be used here:
 
 | Operator           | Explanation                    |
@@ -1240,5 +1268,5 @@ This only applies when the `toggle-visibility` action is used. Here you must the
 | `lte`              | value is less than or equal    |
 | `lt`               | value is less than             |
 
-**depends_on_value**
+## The `depends_on_value` column
 This only applies when the `toggle-visibility` action is used. Here one or more values can be entered (comma separated, **without** spaces after the commas) with which to compare. The way this works depends on the operator; for example, if the operator is `eq` and several values are entered here, this field is only displayed if at least one of those values matches. If the operator is `neq`, the field will be shown only if none of the values match. This works the same way for all other operators.

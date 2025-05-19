@@ -8,12 +8,12 @@ All these modules are described in detail as well as all the parameters you need
 
 The definition of modules is stored in the table `wiser_module`. This table contains the following columns:
 
-| Column name  | Explanation                                                                                                                                                                         |
-|--------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
-| name         | The name of the module as shown in Wiser.                                                                                                                                           |
-| icon         | The icon of the module, this must be a class name from [the available list of icons](Appendix-C---Icons.md).                                                                        |
-| group        | The group in which the module is displayed. You can enter a name of your own here.                                                                                                  |
-| type         | The type of module. This should be the internal name for the module, like `DynamicItems` or `DataSelector`.                                                                         |
-| options      | A JSON object with any configuration for the module. Check the wiki for specific modules to find out what settings each module has available.                                       |
-| custom_query | A query for getting the results that should be shown in the module. This is only used for [the Dynamic items module in grid view mode](Modules---Dynamic-items.md#grid-view-mode).  |
-| count_query  | A query for counting the results that should be shown in the module. This is only used for [the Dynamic items module in grid view mode](Modules---Dynamic-items.md#grid-view-mode). |
+| Column name  | Explanation                                                                                                                                                                        |
+|--------------|------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| name         | The name of the module as shown in Wiser.                                                                                                                                          |
+| icon         | The icon of the module, this must be a class name from [the available list of icons](./Appendix-C---Icons).                                                                        |
+| group        | The group in which the module is displayed. You can enter a name of your own here.                                                                                                 |
+| type         | The type of module. This should be the internal name for the module, like `DynamicItems` or `DataSelector`.                                                                        |
+| options      | A JSON object with any configuration for the module. Check the wiki for specific modules to find out what settings each module has available.                                      |
+| custom_query | A query for getting the results that should be shown in the module. This is only used for [the Dynamic items module in grid view mode](./Modules---Dynamic-items#grid-view-mode).  |
+| count_query  | A query for counting the results that should be shown in the module. This is only used for [the Dynamic items module in grid view mode](./Modules---Dynamic-items#grid-view-mode). |

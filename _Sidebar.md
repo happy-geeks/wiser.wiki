@@ -8,6 +8,7 @@
 
 # Modules
 * [Introduction](./Modules)
+* [Admin](./Modules---Admin)
 * [Communication](./Modules---Communication)
 * [Data selector](./Modules---Data-selector)
 * [Dynamic modules](./Modules---Dynamic-items)

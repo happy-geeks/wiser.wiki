@@ -4,8 +4,8 @@ The module `Dynamic items` is the main module type for Wiser. As the name indica
 2. **Gridview**: This module shows a grid with data, which can be filtered and sorted. It is ideal for large amounts of data where the structure matters less.
 
 Whichever mode you use, the items that are opened in these modules are fully dynamic. Wiser can have an unlimited amount of entity types and each entity type can have an unlimited amount of tabs, groups and fields. These entities can be different for each tenant in Wiser (e.g. a product in tenant A can have completely different fields than a product in tenant B). 
-All of this can be configured via the [Admin module](Modules---Admin.md), or directly in the database via tables such as `wiser_entity`, `wiser_entityproperty` and `wiser_link`.
-Entities can have all kinds of different fields, such as text fields, date fields, file fields, etc. These fields can be configured in the `wiser_entityproperty` table. The values of these fields are stored in the `wiser_itemdetail` table. Each item in Wiser is stored in the `wiser_item` table, which contains the ID and entity type of that item. For more information, see the [Entity properties](Modules---Dynamic-items---Entity-properties.md) document.
+All of this can be configured via the [Admin module](./Modules---Admin), or directly in the database via tables such as `wiser_entity`, `wiser_entityproperty` and `wiser_link`.
+Entities can have all kinds of different fields, such as text fields, date fields, file fields, etc. These fields can be configured in the `wiser_entityproperty` table. The values of these fields are stored in the `wiser_itemdetail` table. Each item in Wiser is stored in the `wiser_item` table, which contains the ID and entity type of that item. For more information, see the [Entity properties](./Modules---Dynamic-items---Entity-properties) document.
 
 # Configuration of a module
 In the options field of the `wiser_module` table you can enter a JSON object with all the specific setting for either a Gridview or a Treeview module. These properties are basic, per module type below there is an additional list of properties for each specific module.
@@ -23,7 +23,7 @@ A gridview module consists primarily of a table containing data. Besides that, i
 
 The table of data in the gridview module should be populated with data from an SQL query. This query accepts certain variables, which are replaced by Wiser when the query is executed. The most important variables are `{limit}` and `{sort}`. These variables are replaced by Wiser with the appropriate SQL statements for filtering, pagination and sorting. You can read more about this in the sections below.
 
-It's also possible to add custom buttons to the grid, either in the toolbar in the header of the grid, or in a column of each row. These can be general actions such as creating a new item, or other actions such as executing custom SQL queries. Those actions can use data from the selected row(s) in the grid. You can read more about these actions in [the action buttons information](Modules---Dynamic-items---Action-buttons.md).
+It's also possible to add custom buttons to the grid, either in the toolbar in the header of the grid, or in a column of each row. These can be general actions such as creating a new item, or other actions such as executing custom SQL queries. Those actions can use data from the selected row(s) in the grid. You can read more about these actions in [the action buttons information](./Modules---Dynamic-items---Action-buttons).
 
 ## Additional options of a gridview module
 Certain properties of the `options` column of the table `wiser_module` are specific to the gridview module. These properties are only used when the `gridViewMode` property is set to true. The following table shows all properties that can be used in the `options` column of the `wiser_module` table:
