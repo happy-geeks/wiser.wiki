@@ -104,6 +104,18 @@ For each layer, we have different HTML fields available to render different part
 * **Between items template**: HTML from this field will only be placed between two items of that layer. This means that this HTML will **not** be placed _before_ the first item and also **not** _after_ the last item of that layer.
 * **Footer template**: This is the same as the `Header template`, except that this is added at the end of that layer, when there are no more items.
 
+### Placeholders / replacements
+In the HTML templates that are described in the previous chapter, you can use certain placeholder to place dynamic values. These are of course the data from your data source; each column from your query can be used as a placeholder in any of your HTML templates. So if you query returns a column called `productName`, for example, you can use the placeholder `{productName}` in the HTML templates.
+
+Besides those, we have some static placeholders that are always available, even if your datasource does not contain them:
+* **{SubLayer}**: This is only available in the `ItemTemplate` property. This will render the next layer on the location of the placeholder. If this placeholder is missing, the next layer will be rendered immediately after the value of the `ItemTemplate`.
+* **{RowNumber}** or **{volgnr}**: The row number of the current row in the data source, this always starts with a `1`.
+* **{RowIndex}**: The row index of the current row in the data source, this always starts with a `0`.
+* **{RowCount}** or **{ResultCount}**: The total amount of rows in the current layer.
+* **{DistinctRowCount}** or **{UniqueResultCount}**: The total amount of unique rows in the current layer, based on the `idN` column value.
+* **{Filters}**: This is only available in the query, not HTML. This will add clauses from the `Filter` component to your query, on the location of the placeholder.
+* **{page_limit}**: The maximum amount of items that should be loaded at once. This comes from the `Filter` component, if it's linked to the Repeater.
+
 ### Product banners
 The Repeater component also has support for adding banners in between results. This is often used on product overviews (hence the name "Product banners"), to show banners/commercials/tips in between products. In this component you can enable the option for product banners and add an HTML template for how such a banner should be rendered. The banners themselves and other settings (such as at which location(s) the banners should be shown) can be configured in a separate Wiser module called `Product banners`.
 
