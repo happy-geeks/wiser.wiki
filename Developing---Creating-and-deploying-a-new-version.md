@@ -23,7 +23,7 @@ To create a new version for Wiser, you can follow the following steps:
 12. Click the button "Generate release notes" to automatically fill the release notes based on pull requests that were made.
 13. Check the Git history if there are any other changes that don't show up automatically and add them.
 14. Click the button "Publish release".
-15. Wiser will now be automatically deployed to our servers. This will take about 5 minutes. You can check the progress [here](https://github.com/happy-geeks/geeks-core-library/actions). You can do step 17 while waiting for this.
+15. Wiser will now be automatically deployed to our servers. This will take about 5 minutes. You can check the progress [here](https://github.com/happy-geeks/wiser/actions). You can do step 17 while waiting for this.
 16. Once the deployment is done, do some tests to make sure Wiser still works.
 17. Search in Asana for all tickets that have the status "Wiser livegang nodig" and change their status to "Live / opgeleverd" and add a comment to those tickets to notify the customer that it's done. You can use [this link](https://app.asana.com/0/search?sort=creation_time&custom_field_858960296319333.variant=is&custom_field_858960296319333.selected_options=1121747265166555) to check.
 18. Check the section `Ready for live` in Asana in the project "Interne ontwikkeling" and move all tickets related to Wiser (tickets that are also linked to the "Wiser 3.x" project), to the section `Live`.
